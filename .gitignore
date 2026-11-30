@@ -28,3 +28,14 @@ instance/
 
 # Editor settings
 .vscode/
+
+!.env.example
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Customer quote uploads
+port/static/uploads/quotes/
+
