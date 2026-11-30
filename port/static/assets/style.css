@@ -8537,3 +8537,157 @@ html { scroll-behavior: smooth; }
   .lp-main { background: #fff; padding: 0; }
   .lp-sec { box-shadow: none; border: 0; border-bottom: 1px solid #ddd; border-radius: 0; background: #fff; break-inside: avoid; }
 }
+
+
+
+
+
+
+
+
+
+
+/* ===== Legal pages: mobile fixes ===== */
+:root { --lp-nav: 64px; }                 /* height of your sticky navbar; adjust if the chip bar overlaps it */
+
+/* never let the page scroll sideways */
+.lp-main { overflow-x: clip; }
+
+/* the real fix: let grid columns shrink instead of stretching to fit the chip row */
+.lp-layout   { grid-template-columns: minmax(0, 1fr); }
+.lp-layout > * { min-width: 0; }
+.lp-toc      { position: relative; max-width: 100%; }   /* also fixes the active chip centering */
+.lp-sec      { min-width: 0; overflow-wrap: anywhere; }  /* long emails and URLs wrap */
+.lp-contact span { min-width: 0; }
+
+/* desktop keeps the side-by-side layout */
+@media (min-width: 992px) {
+  .lp-layout { grid-template-columns: 270px minmax(0, 1fr); }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .lp-layout { grid-template-columns: 230px minmax(0, 1fr); }
+}
+
+/* tablet and mobile */
+@media (max-width: 991px) {
+  .lp-toc-wrap {
+    top: var(--lp-nav);
+    margin: 0 -12px;                      /* bleeds to the screen edges, matching the container padding */
+    padding: 10px 12px;
+    max-width: calc(100% + 24px);
+  }
+  .lp-sec { scroll-margin-top: calc(var(--lp-nav) + 70px); }
+}
+
+/* phones: "at a glance" cards as a clean 2 x 2 grid */
+@media (max-width: 575px) {
+  .lp-glance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: -34px;
+    margin-bottom: 26px;
+  }
+  .lp-g {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 14px 16px;
+    border-radius: 18px;
+  }
+  .lp-g > span { width: 38px; height: 38px; font-size: 1rem; border-radius: 12px; }
+  .lp-g strong { font-size: .88rem; }
+  .lp-g small  { font-size: .74rem; }
+
+  .lp-sec-head { gap: 12px; align-items: flex-start; }
+  .lp-sec h2   { font-size: 1.1rem; padding-top: 2px; }
+  .lp-sec p, .lp-list li { font-size: .93rem; }
+  .lp-list li  { padding-left: 28px; }
+
+  .lp-note     { padding: 12px 14px; }
+  .lp-contact > a, .lp-contact > div { padding: 11px 12px; gap: 12px; }
+  .lp-contact i { width: 36px; height: 36px; }
+  .lp-contact span { font-size: .88rem; }
+}
+
+/* very small phones (320px): glance cards stack in one column */
+@media (max-width: 359px) {
+  .lp-glance { grid-template-columns: minmax(0, 1fr); }
+  .lp-g { flex-direction: row; align-items: center; }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ===== Legal pages (Privacy + Terms): mobile fixes ===== */
+:root { --lp-nav: 64px; }                 /* your sticky navbar's height */
+
+.lp-main { overflow-x: clip; }
+
+/* the main fix: columns may shrink instead of stretching to fit the chip row */
+.lp-layout     { grid-template-columns: minmax(0, 1fr); }
+.lp-layout > * { min-width: 0; }
+.lp-content    { min-width: 0; }
+.lp-toc        { position: relative; max-width: 100%; }
+.lp-sec        { min-width: 0; overflow-wrap: anywhere; }   /* long emails and links wrap */
+.lp-contact span { min-width: 0; }
+
+/* desktop keeps the side-by-side layout */
+@media (min-width: 992px) {
+  .lp-layout { grid-template-columns: 270px minmax(0, 1fr); }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .lp-layout { grid-template-columns: 230px minmax(0, 1fr); }
+}
+
+/* tablet and mobile */
+@media (max-width: 991px) {
+  .lp-toc-wrap {
+    top: var(--lp-nav);
+    margin: 0 -12px;
+    padding: 10px 12px;
+    max-width: calc(100% + 24px);
+  }
+  .lp-sec { scroll-margin-top: calc(var(--lp-nav) + 70px); }
+}
+
+/* phones: "at a glance" cards in a 2 x 2 grid */
+@media (max-width: 575px) {
+  .lp-glance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: -34px;
+    margin-bottom: 26px;
+  }
+  .lp-g {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 14px 16px;
+    border-radius: 18px;
+  }
+  .lp-g > span { width: 38px; height: 38px; font-size: 1rem; border-radius: 12px; }
+  .lp-g strong { font-size: .88rem; }
+  .lp-g small  { font-size: .74rem; }
+
+  .lp-sec-head { gap: 12px; align-items: flex-start; }
+  .lp-sec h2   { font-size: 1.1rem; padding-top: 2px; }
+  .lp-sec p, .lp-list li { font-size: .93rem; }
+  .lp-list li  { padding-left: 28px; }
+  .lp-note     { padding: 12px 14px; }
+  .lp-contact > a, .lp-contact > div { padding: 11px 12px; gap: 12px; }
+  .lp-contact i { width: 36px; height: 36px; }
+  .lp-contact span { font-size: .88rem; }
+}
+
+/* very small phones: cards stack in one column */
+@media (max-width: 359px) {
+  .lp-glance { grid-template-columns: minmax(0, 1fr); }
+  .lp-g { flex-direction: row; align-items: center; }
+}
