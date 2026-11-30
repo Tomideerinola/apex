@@ -39,18 +39,28 @@
 
 <main class="ad-main">
 
-    <!-- Flash messages -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            <div class="ad-flashes">
-                {% for category, message in messages %}
-                    <div class="ad-alert ad-alert-{{ category }}">
-                        {{ message }}
-                    </div>
-                {% endfor %}
-            </div>
-        {% endif %}
-    {% endwith %}
+<!-- Flash messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="ad-flashes" role="region" aria-label="Notifications">
+      {% for category, message in messages %}
+        {% set cat = 'error' if category == 'danger' else ('info' if category == 'message' else category) %}
+        {% set icons = {
+          'success': 'check-circle-fill',
+          'error': 'x-octagon-fill',
+          'warning': 'exclamation-triangle-fill',
+          'info': 'info-circle-fill'
+        } %}
+        <div class="ad-alert ad-alert-{{ cat }}" role="{{ 'alert' if cat in ('error', 'warning') else 'status' }}">
+          <span class="ad-alert-ic"><i class="bi bi-{{ icons.get(cat, 'info-circle-fill') }}"></i></span>
+          <p class="ad-alert-text">{{ message }}</p>
+          <button type="button" class="ad-alert-x" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
+          <span class="ad-alert-bar"></span>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
 
 
     <!-- OVERVIEW -->
@@ -836,6 +846,32 @@ document.addEventListener("DOMContentLoaded", function () {
         showView("overview");
     }
 
+});
+
+
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const alerts = document.querySelectorAll('.ad-alert');
+  alerts.forEach(el => {
+    const isProblem = el.classList.contains('ad-alert-error') || el.classList.contains('ad-alert-warning');
+    const ms = isProblem ? 9000 : 6000;                 // problems stay a little longer
+    el.style.setProperty('--dur', ms + 'ms');
+
+    let timer;
+    const close = () => {
+      clearTimeout(timer);
+      el.classList.add('is-leaving');
+      setTimeout(() => el.remove(), 320);
+    };
+    const start = () => { timer = setTimeout(close, ms); };
+
+    el.querySelector('.ad-alert-x').addEventListener('click', close);
+    el.addEventListener('mouseenter', () => clearTimeout(timer));   // pause while hovering
+    el.addEventListener('mouseleave', start);
+    start();
+  });
 });
 </script>
 

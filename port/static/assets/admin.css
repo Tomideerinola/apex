@@ -2459,3 +2459,127 @@
 .ad-delete-btn i {
     font-size: 14px;
 }
+
+
+
+
+
+/* ================= ADMIN: FLASH MESSAGES ================= */
+.ad-flashes {
+    position: fixed;
+    top: calc(74px + env(safe-area-inset-top, 0px));      /* sits just under the top bar */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 120;
+    width: min(520px, calc(100% - 24px));
+    display: grid;
+    gap: 10px;
+    pointer-events: none;                                 /* only the alerts catch taps */
+  }
+  
+  .ad-alert {
+    --c: var(--g600);            /* accent colour, changed per type below */
+    --bg: #f1f9f4;
+    --ink: #0b5a28;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 14px 14px 14px;
+    background: var(--bg);
+    border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+    border-left: 5px solid var(--c);
+    border-radius: 18px;
+    box-shadow: 0 24px 44px -20px rgba(4, 33, 15, .55);
+    color: var(--ink);
+    overflow: hidden;
+    pointer-events: auto;
+    animation: adAlertIn .45s cubic-bezier(.22, .8, .24, 1) both;
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  .ad-alert.is-leaving { opacity: 0; transform: translateY(-14px) scale(.97); }
+  
+  .ad-alert-ic {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--c);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1.1rem;
+  }
+  
+  .ad-alert-text {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: .92rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink);
+    word-break: break-word;
+  }
+  
+  .ad-alert-x {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: .85rem;
+    opacity: .6;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .ad-alert-x:hover { opacity: 1; background: color-mix(in srgb, var(--c) 18%, transparent); }
+  
+  /* countdown bar along the bottom */
+  .ad-alert-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 100%;
+    background: var(--c);
+    opacity: .55;
+    transform-origin: left;
+    animation: adAlertBar var(--dur, 6s) linear forwards;
+  }
+  .ad-alert:hover .ad-alert-bar { animation-play-state: paused; }
+  
+  /* ----- types ----- */
+  .ad-alert-success { --c: #11813A; --bg: #ecf9f0; --ink: #0b5a28; }
+  .ad-alert-success .ad-alert-ic { background: linear-gradient(135deg, #11813A, #1ea055); box-shadow: 0 0 0 4px rgba(132, 249, 30, .35); }
+  
+  .ad-alert-error   { --c: #d64545; --bg: #fff1f1; --ink: #8f2323; }
+  .ad-alert-warning { --c: #e29a0a; --bg: #fff8e6; --ink: #7a5200; }
+  .ad-alert-info    { --c: #2f7fd1; --bg: #eef6ff; --ink: #1d4f86; }
+  
+  @keyframes adAlertIn {
+    from { opacity: 0; transform: translateY(-22px) scale(.96); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes adAlertBar { to { transform: scaleX(0); } }
+  
+  /* desktop: centre it over the content area */
+  @media (min-width: 900px) {
+    .ad-flashes { top: calc(84px + env(safe-area-inset-top, 0px)); }
+  }
+  
+  /* small phones */
+  @media (max-width: 479px) {
+    .ad-alert { padding: 12px; gap: 10px; border-radius: 16px; }
+    .ad-alert-ic { width: 36px; height: 36px; font-size: 1rem; }
+    .ad-alert-text { font-size: .88rem; }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .ad-alert { animation: none; }
+    .ad-alert-bar { display: none; }
+  }
