@@ -325,14 +325,14 @@
 
                                         <div class="ad-request-photo-links">
                                             {% for photo in item.photos %}
-                                                <a
-                                                    href="{{ url_for('static', filename='uploads/quotes/' ~ photo.stored_filename) }}"
-                                                    target="_blank"
-                                                    rel="noopener"
-                                                >
-                                                    <i class="bi bi-image"></i>
-                                                    View photo {{ loop.index }}
-                                                </a>
+                                            <a
+                                            href="{{ url_for('admin_quote_photo', photo_id=photo.id) }}"
+                                            target="_blank"
+                                            rel="noopener"
+                                        >
+                                            <i class="bi bi-image"></i>
+                                            View photo {{ loop.index }}
+                                        </a>
                                             {% endfor %}
                                         </div>
                                     </div>

@@ -11,6 +11,7 @@ from werkzeug.utils import secure_filename
 from port import app,csrf,mail
 from decimal import Decimal, InvalidOperation
 from port.models import db, Admin, QuoteRequest, QuotePhoto, GalleryImage
+from flask import send_from_directory
 
 
 
@@ -29,6 +30,9 @@ GALLERY_FOLDER = os.path.join(
     "uploads",
     "gallery"
 )
+
+
+
 
 
 
@@ -59,6 +63,31 @@ def admin_required(view_function):
 
     return wrapped_view
 
+
+@app.get("/admin/quote-photo/<int:photo_id>")
+@admin_required
+def admin_quote_photo(photo_id):
+    """Allow authenticated admins to view customer quote photos."""
+
+    photo = db.session.get(QuotePhoto, photo_id)
+
+    if not photo:
+        abort(404)
+
+    upload_folder = os.path.join(
+        current_app.root_path,
+        "static",
+        "uploads",
+        "quotes"
+    )
+
+    return send_from_directory(
+        upload_folder,
+        photo.stored_filename,
+        mimetype=photo.mime_type,
+        as_attachment=False,
+        download_name=photo.original_filename
+    )
 
 def allowed_gallery_file(filename):
     """Checks the file extension before accepting an upload."""
