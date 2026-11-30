@@ -38,4 +38,6 @@ instance/
 
 # Customer quote uploads
 port/static/uploads/quotes/
+# User-uploaded files (stored persistently on the server)
+port/static/uploads/
 
