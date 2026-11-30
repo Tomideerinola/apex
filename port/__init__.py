@@ -6,9 +6,14 @@ from flask import Flask
 from flask_mail import Mail
 from flask_wtf.csrf import CSRFProtect
 from flask_migrate import Migrate
+from flask import jsonify
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 
 csrf=CSRFProtect()
 mail = Mail()
+limiter = Limiter(key_func=get_remote_address, storage_uri="memory://")
+
 
 def create_app():
     from port import config
@@ -19,10 +24,15 @@ def create_app():
     csrf.init_app(app)
     db.init_app(app)
     mail.init_app(app)
+    limiter.init_app(app)
     Migrate(app,db)
     return app
 
 app=create_app()
 
-from port import route
+@app.errorhandler(429)
+def too_many_requests(e):
+    return jsonify(ok=False, error="Too many requests. Please wait a few minutes and try again."), 429
+
+from port import route,admin_route
 from port import models,form

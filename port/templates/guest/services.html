@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Make the page responsive on phones and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Services | Professional Junk Removal in Scarborough & GTA</title>
+
+    <meta name="description" content="Apex Service Group provides reliable and affordable junk removal, furniture removal, appliance removal and property cleanout services in Scarborough and across the Greater Toronto Area. Get a free quote today!">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    
+    <!-- Bootstrap CSS -->
+    <link href="{{ url_for('static', filename='assets/bootstrap.min.css') }}" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Main Stylesheet -->
+    <link href="{{ url_for('static', filename='assets/style.css') }}" rel="stylesheet">
+    
+    <!-- Website Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="{{url_for('static', filename='images/favicon.ico')}}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{url_for('static', filename='images/favicon.ico')}}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{url_for('static', filename='images/favicon.ico')}}">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favy.png') }}">
+
+</head>
+
+<body>
+
+    <!-- Reuse your existing website header -->
+    {% include 'guest/nav.html' %}
+
+
+
+  
+<!-- ============================================
+     SECTION 2: TYPES OF JOBS WE HANDLE
+============================================ -->
+<section class="sp-types" id="job-types">
+    <span class="sp-blob sp-blob-1"></span>
+    <span class="sp-blob sp-blob-2"></span>
+  
+    <div class="container position-relative">
+  
+      <div class="text-center mx-auto mb-5" style="max-width:700px;" data-aos="fade-up">
+        <span class="eyebrow"><i class="bi bi-grid-fill"></i> Beyond Single Items</span>
+        <h2 class="sp-title mt-3">Bigger jobs? <span>We've got those too</span></h2>
+        <p class="sp-lead mt-3">
+          Whether it's one room or a whole property, tell us what needs to go and we'll give you a clear, free quote.
+        </p>
+      </div>
+  
+      <div class="sp-grid">
+  
+        <article class="sp-card sp-c4" data-aos="fade-up">
+          <span class="sp-num">01</span>
+          <div class="sp-ic"><i class="bi bi-house-heart-fill"></i></div>
+          <h3>Household Junk Removal</h3>
+          <p>Clear out the items piling up around your home so every room feels open again.</p>
+          <ul class="sp-chips"><li>Boxes &amp; bags</li><li>Unwanted items</li><li>General clutter</li></ul>
+          <a href="#book" class="sp-book" data-service="Household junk removal">Book this service <i class="bi bi-arrow-right"></i></a>
+        </article>
+  
+        <article class="sp-card sp-c4" data-aos="fade-up" data-aos-delay="80">
+          <span class="sp-num">02</span>
+          <div class="sp-ic"><i class="bi bi-lamp-fill"></i></div>
+          <h3>Furniture &amp; Mattress Removal</h3>
+          <p>Bulky furniture hauled out of your home, so you don't have to lift or load a thing.</p>
+          <ul class="sp-chips"><li>Couches</li><li>Mattresses</li><li>Tables &amp; dressers</li></ul>
+          <a href="#book" class="sp-book" data-service="Furniture Removal">Book this service <i class="bi bi-arrow-right"></i></a>
+        </article>
+  
+        <article class="sp-card sp-c4" data-aos="fade-up" data-aos-delay="160">
+          <span class="sp-num">03</span>
+          <div class="sp-ic"><i class="bi bi-minecart-loaded"></i></div>
+          <h3>Appliance Removal</h3>
+          <p>Heavy appliances taken away safely, so they're out of your way for good.</p>
+          <ul class="sp-chips"><li>Washers &amp; dryers</li><li>BBQ grills</li><li>Other bulky items</li></ul>
+          <a href="#book" class="sp-book" data-service="Appliance removal">Book this service <i class="bi bi-arrow-right"></i></a>
+        </article>
+  
+        <article class="sp-card sp-c3" data-aos="fade-up">
+          <span class="sp-num">04</span>
+          <div class="sp-ic"><i class="bi bi-box-seam-fill"></i></div>
+          <h3>Garage &amp; Basement Cleanouts</h3>
+          <p>Take your storage space back from years of stored clutter.</p>
+          <ul class="sp-chips"><li>Stored boxes</li><li>Unused items</li></ul>
+          <a href="#book" class="sp-book" data-service="Garage or basement cleanout">Book this service <i class="bi bi-arrow-right"></i></a>
+        </article>
+  
+        <article class="sp-card sp-c3" data-aos="fade-up" data-aos-delay="80">
+          <span class="sp-num">05</span>
+          <div class="sp-ic"><i class="bi bi-tree-fill"></i></div>
+          <h3>Yard Waste Removal</h3>
+          <p>Tidy up your outdoor space with yard debris cleared away.</p>
+          <ul class="sp-chips"><li>Branches &amp; brush</li><li>Yard debris</li></ul>
+          <a href="#book" class="sp-book" data-service="Yard waste removal">Book this service <i class="bi bi-arrow-right"></i></a>
+        </article>
+  
+        <article class="sp-card sp-c3" data-aos="fade-up" data-aos-delay="160">
+          <span class="sp-num">06</span>
+          <div class="sp-ic"><i class="bi bi-door-open-fill"></i></div>
+          <h3>Move-Out Cleanouts</h3>
+          <p>Leaving a place? We clear what's left behind so you can hand over the keys.</p>
+          <ul class="sp-chips"><li>Items left behind</li><li>Boxes &amp; furniture</li></ul>
+          <a href="#book" class="sp-book" data-service="Move-out cleanout">Book this service <i class="bi bi-arrow-right"></i></a>
+        </article>
+  
+        <article class="sp-card sp-c3" data-aos="fade-up" data-aos-delay="240">
+          <span class="sp-num">07</span>
+          <div class="sp-ic"><i class="bi bi-building-fill"></i></div>
+          <h3>Commercial Junk Removal</h3>
+          <p>Offices, shops and other business spaces cleared with minimal disruption.</p>
+          <ul class="sp-chips"><li>Office clutter</li><li>Old furniture</li></ul>
+          <a href="#book" class="sp-book" data-service="Commercial junk removal">Book this service <i class="bi bi-arrow-right"></i></a>
+        </article>
+  
+      </div>
+  
+      <p class="sp-note" data-aos="fade-up">
+        <i class="bi bi-question-circle-fill"></i>
+        Not sure we take something? Just ask when you request your quote.
+      </p>
+  
+    </div>
+  </section>
+  
+<!-- THIS IS THE OUR SERVICES SECTION  -->
+
+
+<section class="services-section" id="services">
+    <span class="svc-blob svc-blob-1"></span>
+    <span class="svc-blob svc-blob-2"></span>
+  
+    <div class="container position-relative">
+  
+      <!-- Heading + arrows -->
+      <div class="svc-head" data-aos="fade-up">
+        <div class="svc-head-text">
+          <span class="eyebrow"><i class="bi bi-truck"></i> Our Services</span>
+          <h2 class="svc-title mt-3">Everything you need,<br><span>in one place</span></h2>
+          <p class="svc-lead mt-3">
+            From a single bulky item pickup to a full property cleanout, we've got you covered.
+          </p>
+          <div class="svc-price-pill">
+            <i class="bi bi-tag-fill"></i> Starting at <strong>$85</strong> &middot; Additional items from <strong>$20</strong>
+          </div>
+        </div>
+  
+        <div class="svc-arrows">
+          <button class="svc-arrow" id="svcPrev" aria-label="Previous services"><i class="bi bi-arrow-left"></i></button>
+          <button class="svc-arrow" id="svcNext" aria-label="Next services"><i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+  
+      <!-- Slider -->
+      <div class="svc-track" id="svcTrack" data-aos="fade-up" data-aos-delay="100">
+  
+        <article class="svc-card">
+          <div class="svc-img">
+            <img src="{{ url_for('static', filename='images/matt_rem.webp') }}" alt="Mattress removal in Toronto" loading="lazy">
+            <span class="svc-badge">From $85</span>
+          </div>
+          <div class="svc-body">
+            <h3>Mattress Removal</h3>
+            <div class="svc-foot">
+              <div class="svc-from"><small>From</small><strong>$85.00</strong></div>
+              <a href="#contact" class="svc-view" data-service="Mattress Removal">View <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+  
+        <article class="svc-card">
+          <div class="svc-img">
+            <img src="{{ url_for('static', filename='images/couch_removal.webp') }}" alt="Couch removal in Toronto" loading="lazy">
+            <span class="svc-badge">From $90</span>
+          </div>
+          <div class="svc-body">
+            <h3>Couch Removal</h3>
+            <div class="svc-foot">
+              <div class="svc-from"><small>From</small><strong>$90.00</strong></div>
+              <a href="#contact" class="svc-view" data-service="Couch Removal">View <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+  
+        <article class="svc-card">
+          <div class="svc-img">
+            <img src="{{ url_for('static', filename='images/washer_removal.webp') }}" alt="Washer and dryer removal in Toronto" loading="lazy">
+            <span class="svc-badge">From $90</span>
+          </div>
+          <div class="svc-body">
+            <h3>Washer/Dryer Removal</h3>
+            <div class="svc-foot">
+              <div class="svc-from"><small>From</small><strong>$90.00</strong></div>
+              <a href="#contact" class="svc-view" data-service="Washer/Dryer Removal">View <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+  
+        <article class="svc-card">
+          <div class="svc-img">
+            <img src="{{ url_for('static', filename='images/bag_box.webp') }}" alt="Bag and box removal in Toronto" loading="lazy">
+            <span class="svc-badge">From $85</span>
+          </div>
+          <div class="svc-body">
+            <h3>Bag/Box Removal</h3>
+            <div class="svc-foot">
+              <div class="svc-from"><small>From</small><strong>$85.00</strong></div>
+              <a href="#contact" class="svc-view" data-service="Bag/Box Removal">View <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+  
+        <article class="svc-card">
+          <div class="svc-img">
+            <img src="{{ url_for('static', filename='images/furniture_removal.webp') }}" alt="Furniture removal in Toronto" loading="lazy">
+            <span class="svc-badge">From $90</span>
+          </div>
+          <div class="svc-body">
+            <h3>Furniture Removal</h3>
+            <div class="svc-foot">
+              <div class="svc-from"><small>From</small><strong>$90.00</strong></div>
+              <a href="#contact" class="svc-view" data-service="Furniture Removal">View <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+  
+        <!-- TV: no image yet, uses a styled placeholder. Swap in an <img> when you have one -->
+        <article class="svc-card">
+          <div class="svc-img svc-img-placeholder">
+            <img src="{{ url_for('static', filename='images/tv_removal.webp') }}" alt="Furniture removal in Toronto" loading="lazy">
+  
+            <!-- <i class="bi bi-tv"></i> -->
+            <span class="svc-badge">From $85</span>
+          </div>
+          <div class="svc-body">
+            <h3>TV Removal</h3>
+            <div class="svc-foot">
+              <div class="svc-from"><small>From</small><strong>$85.00</strong></div>
+              <a href="#contact" class="svc-view" data-service="TV Removal">View <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+  
+        <article class="svc-card">
+          <div class="svc-img">
+            <img src="{{ url_for('static', filename='images/grill_removal.webp') }}" alt="BBQ grill removal in Toronto" loading="lazy">
+            <span class="svc-badge">From $90</span>
+          </div>
+          <div class="svc-body">
+            <h3>Grill Removal</h3>
+            <div class="svc-foot">
+              <div class="svc-from"><small>From</small><strong>$90.00</strong></div>
+              <a href="#contact" class="svc-view" data-service="Grill Removal">View <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+  
+      </div>
+  
+      <!-- Progress bar + CTA -->
+      <div class="svc-bottom" data-aos="fade-up">
+        <div class="svc-progress"><span id="svcProgress"></span></div>
+        <a href="#contact" class="btn-hw-primary" role="button"
+        data-bs-toggle="modal" data-bs-target="#quoteModal">Get a Free Quote <i class="bi bi-arrow-right"></i></a>
+      </div>
+  
+    </div>
+  </section>
+
+
+  <!-- ============================================
+     FAQ
+============================================ -->
+<section class="faq-apex" id="faq">
+    <span class="fq-blob fq-blob-1"></span>
+    <span class="fq-blob fq-blob-2"></span>
+  
+    <div class="container position-relative">
+      <div class="row g-5 align-items-start">
+  
+        <!-- LEFT: heading + help card -->
+        <div class="col-lg-5" data-aos="fade-right">
+          <div class="fq-side">
+            <span class="eyebrow"><i class="bi bi-question-circle-fill"></i> FAQ</span>
+            <h2 class="fq-title mt-3">Questions?<br><span>We've got answers</span></h2>
+            <p class="fq-lead mt-3">
+              Quick answers about our pricing, what we remove and how booking works. Can't find
+              what you need? Reach out and our team will help.
+            </p>
+  
+            <div class="fq-help">
+              <div class="fq-help-top">
+                <span class="fq-help-ic"><i class="bi bi-headset"></i></span>
+                <div>
+                  <strong>Still have a question?</strong>
+                  <small>We're happy to help.</small>
+                </div>
+              </div>
+              <a href="tel:+14375356244" class="btn-hw-primary w-100 justify-content-center">
+                <i class="bi bi-telephone-fill"></i> Call +1 (437) 535-6244
+              </a>
+              <a href="mailto:apexservicegroup.ca@gmail.com" class="fq-mail">
+                <i class="bi bi-envelope-fill"></i> apexservicegroup.ca@gmail.com
+              </a>
+            </div>
+          </div>
+        </div>
+  
+        <!-- RIGHT: accordion -->
+        <div class="col-lg-7" data-aos="fade-left" data-aos-delay="100">
+          <div class="accordion fq-accordion" id="fqAccordion">
+  
+            <!-- 1 -->
+            <div class="accordion-item fq-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#fq1" aria-expanded="true" aria-controls="fq1">
+                  <span class="fq-q-ic"><i class="bi bi-tag-fill"></i></span>
+                  How much does junk removal cost?
+                </button>
+              </h3>
+              <div id="fq1" class="accordion-collapse collapse show" data-bs-parent="#fqAccordion">
+                <div class="accordion-body">
+                  Our pricing starts at <strong>$85</strong>, and additional items start from <strong>$20</strong>.
+                  The final price depends on what you need removed, so request a free quote and we'll give you
+                  a clear price before we book.
+                </div>
+              </div>
+            </div>
+  
+            <!-- 2 -->
+            <div class="accordion-item fq-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq2" aria-expanded="false" aria-controls="fq2">
+                  <span class="fq-q-ic"><i class="bi bi-chat-dots-fill"></i></span>
+                  How do I get a free quote?
+                </button>
+              </h3>
+              <div id="fq2" class="accordion-collapse collapse" data-bs-parent="#fqAccordion">
+                <div class="accordion-body">
+                  Fill out our <a href="#contact">quote form</a> with a few details about what you need removed,
+                  or call us at <a href="tel:+14375356244">+1 (437) 535-6244</a>. Quotes are free
+                  and come with no obligation.
+                </div>
+              </div>
+            </div>
+  
+            <!-- 3 -->
+            <div class="accordion-item fq-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq3" aria-expanded="false" aria-controls="fq3">
+                  <span class="fq-q-ic"><i class="bi bi-trash3-fill"></i></span>
+                  What items do you remove?
+                </button>
+              </h3>
+              <div id="fq3" class="accordion-collapse collapse" data-bs-parent="#fqAccordion">
+                <div class="accordion-body">
+                  We remove household junk, furniture and mattresses, appliances (including washers and dryers),
+                  TVs, grills, bags and boxes, and yard waste. We also handle garage and basement cleanouts,
+                  move-out cleanouts and commercial junk removal. If you're not sure whether we take
+                  something, just ask when you request your quote.
+                </div>
+              </div>
+            </div>
+  
+            <!-- 4 -->
+            <div class="accordion-item fq-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq4" aria-expanded="false" aria-controls="fq4">
+                  <span class="fq-q-ic"><i class="bi bi-calendar-check-fill"></i></span>
+                  How do I schedule a pickup?
+                </button>
+              </h3>
+              <div id="fq4" class="accordion-collapse collapse" data-bs-parent="#fqAccordion">
+                <div class="accordion-body">
+                  Once you've approved your quote, tell us what date and time suit you and we'll confirm your pickup.
+                  We aim to make scheduling convenient and keep you updated along the way.
+                </div>
+              </div>
+            </div>
+  
+            <!-- 5 -->
+            <div class="accordion-item fq-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq5" aria-expanded="false" aria-controls="fq5">
+                  <span class="fq-q-ic"><i class="bi bi-geo-alt-fill"></i></span>
+                  What areas do you serve?
+                </button>
+              </h3>
+              <div id="fq5" class="accordion-collapse collapse" data-bs-parent="#fqAccordion">
+                <div class="accordion-body">
+                  We're based in <strong>Scarborough, Toronto</strong> and serve the surrounding Greater Toronto Area.
+                  Check our <a href="#areas">Service Areas</a> for details, or contact us to confirm
+                  we cover your neighbourhood.
+                </div>
+              </div>
+            </div>
+  
+            <!-- 6 -->
+            <div class="accordion-item fq-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq6" aria-expanded="false" aria-controls="fq6">
+                  <span class="fq-q-ic"><i class="bi bi-building-fill"></i></span>
+                  Do you handle big cleanouts and commercial jobs?
+                </button>
+              </h3>
+              <div id="fq6" class="accordion-collapse collapse" data-bs-parent="#fqAccordion">
+                <div class="accordion-body">
+                  Yes. From a single bulky item to a full garage, basement or move-out cleanout, and for
+                  businesses too. For bigger jobs, tell us what you're dealing with in the quote form and
+                  we'll work out the right price with you.
+                </div>
+              </div>
+            </div>
+  
+            <!-- 7 -->
+            <div class="accordion-item fq-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq7" aria-expanded="false" aria-controls="fq7">
+                  <span class="fq-q-ic"><i class="bi bi-heart-fill"></i></span>
+                  How does my booking help local youth?
+                </button>
+              </h3>
+              <div id="fq7" class="accordion-collapse collapse" data-bs-parent="#fqAccordion">
+                <div class="accordion-body">
+                  Apex Service Group was built with a mission of helping local youth. When you book with us,
+                  you're supporting that mission while getting reliable, affordable junk removal.
+                </div>
+              </div>
+            </div>
+  
+            <!-- 8 -->
+            <div class="accordion-item fq-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq8" aria-expanded="false" aria-controls="fq8">
+                  <span class="fq-q-ic"><i class="bi bi-telephone-fill"></i></span>
+                  How do I get in touch?
+                </button>
+              </h3>
+              <div id="fq8" class="accordion-collapse collapse" data-bs-parent="#fqAccordion">
+                <div class="accordion-body">
+                  Call us at <a href="tel:+14375356244">+1 (437) 535-6244</a>, email
+                  <a href="mailto:apexservicegroup.ca@gmail.com">apexservicegroup.ca@gmail.com</a>,
+                  or send a request through the <a href="#contact">quote form</a>.
+                </div>
+              </div>
+            </div>
+  
+          </div>
+        </div>
+  
+      </div>
+    </div>
+  
+    <!-- SEO: FAQ structured data (helps Google show these answers in search) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does junk removal cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pricing starts at $85, and additional items start from $20. Request a free quote to get a clear price before booking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What items do you remove?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Household junk, furniture and mattresses, appliances, TVs, grills, bags and boxes, yard waste, garage and basement cleanouts, move-out cleanouts and commercial junk removal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What areas do you serve?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apex Service Group is based in Scarborough, Toronto and serves the surrounding Greater Toronto Area."
+          }
+        }
+      ]
+    }
+    </script>
+  </section>
+
+
+
+  <!-- ============================================
+       SECTION 3: BOOK A SERVICE
+  ============================================ -->
+  <section class="sp-book-sec" id="book">
+    <div class="container position-relative">
+      <div class="sp-panel" data-aos="zoom-in">
+  
+        <span class="sp-grid-bg"></span>
+        <span class="sp-aurora sp-aurora-1"></span>
+        <span class="sp-aurora sp-aurora-2"></span>
+  
+        <div class="row g-5 align-items-center position-relative">
+  
+          <!-- LEFT: pitch -->
+          <div class="col-lg-5">
+            <span class="sp-eyebrow"><i class="bi bi-calendar-check-fill"></i> Book a Service</span>
+            <h2 class="sp-panel-title">Ready when<br><span>you are</span></h2>
+            <p class="sp-panel-lead">Tell us what you need removed and we'll follow up with a clear price. Free and no obligation.</p>
+  
+            <ul class="sp-points">
+              <li>
+                <span><i class="bi bi-tag-fill"></i></span>
+                <div><strong>Clear pricing</strong><small>Starting at $85, additional items from $20.</small></div>
+              </li>
+              <li>
+                <span><i class="bi bi-camera-fill"></i></span>
+                <div><strong>Bigger job?</strong><small>Describe it in the form and we'll work out the right price with you.</small></div>
+              </li>
+              <li>
+                <span><i class="bi bi-geo-alt-fill"></i></span>
+                <div><strong>Local team</strong><small>Based in Scarborough, serving the GTA.</small></div>
+              </li>
+            </ul>
+  
+            <a href="tel:+14375356244" class="sp-call">
+              <span class="sp-call-ic"><i class="bi bi-telephone-fill"></i></span>
+              <span><small>Prefer to talk?</small><strong>+1 (437) 535-6244</strong></span>
+            </a>
+          </div>
+  
+          <!-- RIGHT: form -->
+          <div class="col-lg-7">
+            <div class="sp-form-card">
+  
+                <form id="quoteForm" action="{{ url_for('quote') }}" method="post" enctype="multipart/form-data" novalidate>
+  
+                    <!-- honeypot: real visitors never see this -->
+                    <input type="text" name="website" class="qt-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      
+        
+                    <div class="row g-3">
+        
+                      <div class="col-md-6">
+                        <label class="qt-label" for="qName">Your name <b>*</b></label>
+                        <div class="qt-field">
+                          <i class="bi bi-person-fill"></i>
+                          <input id="qName" name="full_name" type="text" placeholder="Full name" required autocomplete="name">
+                        </div>
+                      </div>
+        
+                      <div class="col-md-6">
+                        <label class="qt-label" for="qPhone">Phone number <b>*</b></label>
+                        <div class="qt-field">
+                          <i class="bi bi-telephone-fill"></i>
+                          <input id="qPhone" name="phone" type="tel" placeholder="Your phone number" required autocomplete="tel">
+                        </div>
+                      </div>
+        
+                      <div class="col-md-6">
+                        <label class="qt-label" for="qEmail">Email address</label>
+                        <div class="qt-field">
+                          <i class="bi bi-envelope-fill"></i>
+                          <input id="qEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+                        </div>
+                      </div>
+        
+                      <div class="col-md-6">
+                        <label class="qt-label" for="qService">Service required <b>*</b></label>
+                        <div class="qt-field">
+                          <i class="bi bi-truck"></i>
+                          <select id="qService" name="service" required>
+                            <option value="">Choose a service</option>
+                            <optgroup label="Popular items">
+                              <option>Mattress Removal</option>
+                              <option>Couch Removal</option>
+                              <option>Washer/Dryer Removal</option>
+                              <option>Bag/Box Removal</option>
+                              <option>Furniture Removal</option>
+                              <option>TV Removal</option>
+                              <option>Grill Removal</option>
+                            </optgroup>
+                            <optgroup label="Bigger jobs">
+                              <option>Household junk removal</option>
+                              <option>Appliance removal</option>
+                              <option>Garage or basement cleanout</option>
+                              <option>Yard waste removal</option>
+                              <option>Move-out cleanout</option>
+                              <option>Commercial junk removal</option>
+                            </optgroup>
+                            <option>Other</option>
+                          </select>
+                        </div>
+                      </div>
+        
+                      <div class="col-md-6">
+                        <label class="qt-label" for="qLocation">Your location <b>*</b></label>
+                        <div class="qt-field">
+                          <i class="bi bi-geo-alt-fill"></i>
+                          <input id="qLocation" name="location" type="text" placeholder="Street or neighbourhood" required autocomplete="street-address">
+                        </div>
+                      </div>
+        
+                      <div class="col-md-6">
+                        <label class="qt-label" for="qDate">Preferred date</label>
+                        <div class="qt-field">
+                          <i class="bi bi-calendar-event-fill"></i>
+                          <input id="qDate" name="preferred_date" type="date">
+                        </div>
+                      </div>
+        
+                      <div class="col-12">
+                        <label class="qt-label" for="qMessage">Tell us about the job</label>
+                        <div class="qt-field qt-field-area">
+                          <i class="bi bi-chat-left-text-fill"></i>
+                          <textarea id="qMessage" name="message" rows="4" placeholder="What needs to be removed? Include any useful details, like stairs, parking or access."></textarea>
+                        </div>
+                      </div>
+        
+                      <!-- Photo upload -->
+                      <div class="col-12">
+                        <label class="qt-label">Photos <span class="qt-opt">(optional, helps us quote faster)</span></label>
+                        <label class="qt-drop" for="qPhotos" id="qDrop">
+                          <i class="bi bi-cloud-arrow-up-fill"></i>
+                          <span><strong>Click to add photos</strong> or drag them here</span>
+                          <small>Up to 3 images (JPG, PNG or WebP), 5 MB each</small>
+                          <input id="qPhotos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+                        </label>
+                        <ul class="qt-files" id="qFiles"></ul>
+                      </div>
+        
+                      <div class="col-12">
+                        <button type="submit" class="btn-hw-primary qt-submit" id="qSubmit">
+                          <span class="qt-submit-text">Get a Free Quote <i class="bi bi-arrow-right"></i></span>
+                          <span class="qt-spinner"></span>
+                        </button>
+                      </div>
+        
+                      <div class="col-12">
+                        <div id="qStatus" class="qt-status" role="status" aria-live="polite"></div>
+                      </div>
+        
+                    </div>
+                  </form>
+  
+              <div class="sp-success" id="spSuccess" hidden>
+                <span class="sp-success-ic"><i class="bi bi-check-lg"></i></span>
+                <h4>Thank you, your request is in!</h4>
+                <p>Our team will review the details and follow up with you soon. Need us sooner? Call
+                  <a href="tel:+14375356244">+1 (437) 535-6244</a>.</p>
+                <button type="button" class="sp-again" id="spAgain">Send another request</button>
+              </div>
+  
+              <div class="sp-trust">
+                <span><i class="bi bi-patch-check-fill"></i> Free quote</span>
+                <span><i class="bi bi-shield-check"></i> No obligation</span>
+                <span><i class="bi bi-heart-fill"></i> Supports local youth</span>
+              </div>
+  
+            </div>
+          </div>
+  
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+    {% include 'guest/footer.html' %}
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+    <!-- Bootstrap Bundle -->
+<!-- Bootstrap Bundle JS -->
+<script src="{{ url_for('static', filename='assets/bootstrap.bundle.min.js') }}"></script>
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<!-- Main JavaScript -->
+<script src="{{ url_for('static', filename='assets/script.js') }}"></script>
+
+    <script>
+
+
+            </script>
+        
+
+</body>
+</html>

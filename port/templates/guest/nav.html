@@ -1,0 +1,165 @@
+<!-- Apex Service Group Preloader -->
+<div id="preloader" aria-hidden="true">
+
+    <div class="preload-content">
+  
+        <!-- Animated Recycling Icon -->
+        <div class="preload-ring">
+            <i class="bi bi-truck preload-icon"></i>
+        </div>
+  
+        <!-- Loading Text -->
+        <div class="preload-text">
+            LOADING APEX<span class="loading-dots">...</span>
+        </div>
+  
+    </div>
+  
+  </div>
+  
+  
+  <!-- Topbar Header -->
+  <div class="tb-apex d-none d-lg-block">
+    <div class="container-fluid container-lg">
+      <div class="tb-inner">
+  
+        <!-- Left: offer + phone -->
+        <div class="tb-left">
+          <span class="tb-offer">
+            <i class="bi bi-lightning-charge-fill"></i> Starting at $85
+          </span>
+          <span class="tb-text">Free quotes, no obligation</span>
+          <span class="tb-sep"></span>
+          <a href="tel:+14375356244" class="tb-phone">
+            <span class="tb-phone-ic"><i class="bi bi-telephone-fill"></i></span>
+            <span><small>Call for a free estimate</small><strong>+1 (437) 535-6244</strong></span>
+          </a>
+        </div>
+  
+        <!-- Right: email, hours, socials -->
+        <div class="tb-right">
+          <a href="mailto:apexservicegroup.ca@gmail.com" class="tb-item">
+            <i class="bi bi-envelope-fill"></i> Apexservicegroup.ca@gmail.com
+          </a>
+  
+          <span class="tb-sep"></span>
+  
+          <div class="tb-item tb-hours">
+            <i class="bi bi-clock-fill"></i>
+            <span>Mon–Sat: 7am – 8pm</span>
+            <span class="tb-status" id="tbStatus" hidden>
+              <i class="tb-dot"></i><b id="tbStatusText">Open now</b>
+            </span>
+          </div>
+  
+          <span class="tb-sep"></span>
+  
+          <div class="tb-socials">
+            <a href="https://www.facebook.com/share/1NC4GyBJPF/?mibextid=wwXIfr"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="Facebook">
+             <i class="bi bi-facebook"></i>
+         </a>
+         
+         <a href="https://www.instagram.com/apex.servicegroup?mdxt=dTAwemdxMXA2NmNk&utm_source=qr"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="Instagram">
+             <i class="bi bi-instagram"></i>
+         </a>
+         
+         <a href="https://www.tiktok.com/@apex.service.grou?_r=1&_t=ZS-9BTx6mVVYAR"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="TikTok">
+             <i class="bi bi-tiktok"></i>
+         </a>
+          </div>
+        </div>
+  
+      </div>
+    </div>
+  </div>
+  
+  
+  
+  
+  <!-- APEX SERVICE GROUP NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-apex sticky-top" id="mainNav">
+    <div class="container-fluid px-3 px-lg-5">
+  
+      <!-- Logo -->
+      <a class="navbar-brand apex-brand" href="{{url_for('home')}}" aria-label="Apex Service Group home">
+        <img src="{{ url_for('static', filename='images/apex_logo_option_3.png') }}" alt="Apex Service Group">
+      </a>
+  
+      <!-- Mobile actions: call + book + menu (hidden on desktop) -->
+      <div class="apex-mobile-actions d-lg-none">
+        <a href="tel:+14375356244" class="apex-call-btn" aria-label="Call Apex Service Group">
+          <i class="bi bi-telephone-fill"></i>
+        </a>
+        <a href="#contact" class="apex-book-btn">Book</a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+  
+      <!-- Navigation -->
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto apex-nav-links">
+
+          <li class="nav-item">
+              <a class="nav-link {% if request.endpoint == 'home' %}active{% endif %}"
+                 href="{{ url_for('home') }}">
+                  Home
+              </a>
+          </li>
+      
+          <li class="nav-item">
+              <a class="nav-link {% if request.endpoint == 'about' %}active{% endif %}"
+                 href="{{ url_for('about') }}">
+                  About Us
+              </a>
+          </li>
+
+
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'gallery' %}active{% endif %}"
+               href="{{ url_for('gallery') }}">
+                Gallery
+            </a>
+        </li>
+      
+          <li class="nav-item">
+              <a class="nav-link {% if request.endpoint == 'services' %}active{% endif %}"
+                 href="{{ url_for('services') }}">
+                  Services
+              </a>
+          </li>
+      
+          <li class="nav-item">
+              <a class="nav-link {% if request.endpoint == 'areas' %}active{% endif %}"
+                 href="{{ url_for('areas') }}">
+                  Service Areas
+              </a>
+          </li>
+      
+          <li class="nav-item">
+              <a class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}"
+                 href="{{ url_for('contact') }}">
+                  Contact
+              </a>
+          </li>
+      
+      </ul>
+  
+        <!-- Quote button: desktop only (mobile has the Book button in the bar) -->
+        <div class="apex-nav-action d-none d-lg-block">
+          <a href="#contact" class="btn-apex-quote" role="button"
+             data-bs-toggle="modal" data-bs-target="#quoteModal">Get a Quote</a>
+        </div>
+      </div>
+  
+    </div>
+  </nav>
+  

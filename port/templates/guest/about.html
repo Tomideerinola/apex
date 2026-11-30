@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Make the page responsive on phones and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Professional Junk Removal in Scarborough & GTA</title>
+
+    <meta name="description" content="Apex Service Group provides reliable and affordable junk removal, furniture removal, appliance removal and property cleanout services in Scarborough and across the Greater Toronto Area. Get a free quote today!">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    
+    <!-- Bootstrap CSS -->
+    <link href="{{ url_for('static', filename='assets/bootstrap.min.css') }}" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Main Stylesheet -->
+    <link href="{{ url_for('static', filename='assets/style.css') }}" rel="stylesheet">
+    
+    <!-- Website Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="{{url_for('static', filename='images/favicon.ico')}}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{url_for('static', filename='images/favicon.ico')}}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{url_for('static', filename='images/favicon.ico')}}">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favy.png') }}">
+    
+</head>
+
+<body>
+
+    <!-- Reuse your existing website header -->
+    {% include 'guest/nav.html' %}
+
+
+
+<!-- ============================================
+     1. OUR STORY
+============================================ -->
+<section class="ab-section ab-soft ab-story" id="story">
+    <div class="container">
+      <div class="row align-items-center g-5">
+   
+        <!-- Text -->
+        <div class="col-lg-6" data-aos="fade-up">
+          <span class="eyebrow"><i class="bi bi-house-heart-fill"></i> About Apex Service Group</span>
+          <h1 class="ab-title mt-3">Junk removal from your neighbours in Scarborough</h1>
+   
+          <p class="ab-lead mt-4">
+            Apex Service Group is a local crew that makes clearing out simple. Whether it's an old
+            couch, a packed garage or a full move-out, we load it, haul it away and leave your space
+            clean, with a fair price you know before we start.
+          </p>
+          <p class="ab-lead">
+            We started with junk removal, and we built the Apex name to grow into more services
+            for the homes and businesses we serve across the Greater Toronto Area.
+          </p>
+   
+          <ul class="ab-checks">
+            <li><i class="bi bi-check-circle-fill"></i> Upfront pricing, starting at $85</li>
+            <li><i class="bi bi-check-circle-fill"></i> Free, no-obligation quotes</li>
+            <li><i class="bi bi-check-circle-fill"></i> We do the lifting and the sweeping up</li>
+            <li><i class="bi bi-check-circle-fill"></i> Homes, tenants and businesses</li>
+          </ul>
+   
+          <div class="d-flex flex-wrap gap-3">
+            <a href="/contact" class="ab-btn" role="button"
+            data-bs-toggle="modal" data-bs-target="#quoteModal">Get a Free Quote</a>
+            <a href="tel:+14375356244" class="ab-btn-outline"><i class="bi bi-telephone-fill"></i> Call Now</a>
+          </div>
+        </div>
+   
+        <!-- Photos -->
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="ab-photos">
+   
+            <div class="ab-badge">
+              <div class="ab-badge-icon"><i class="bi bi-geo-alt-fill"></i></div>
+              <div>
+                <strong>Based in Scarborough</strong>
+                <span>Serving the GTA</span>
+              </div>
+            </div>
+   
+            <!-- Replace with a real photo of the Apex crew or truck -->
+            <div class="ab-photo ab-photo-main">
+              <img src="{{ url_for('static', filename='images/item_services.jpg') }}"
+                   alt="The Apex Service Group crew loading a truck" loading="lazy"
+                   onerror="this.style.display='none'">
+            </div>
+   
+            <!-- Replace with a close-up: tidy finished space, gloves, etc. -->
+            <div class="ab-photo ab-photo-sub">
+              <img src="{{ url_for('static', filename='images/clients.png') }}"
+                   alt="A freshly cleared garage after a cleanout" loading="lazy"
+                   onerror="this.style.display='none'">
+            </div>
+   
+          </div>
+        </div>
+   
+      </div>
+    </div>
+  </section>
+   
+   
+  <!-- ============================================
+       2. OUR MISSION: HELPING LOCAL YOUTH
+  ============================================ -->
+  <section class="ab-section ab-mission" id="mission">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+   
+        <div class="col-lg-5" data-aos="fade-up">
+          <span class="eyebrow"><i class="bi bi-heart-fill"></i> Our mission</span>
+          <h2 class="ab-title mt-3">Every job helps a young person in our community get started</h2>
+          <p class="ab-lead mt-4">
+            Apex Service Group exists to create opportunities for local youth. When you book us,
+            you get your space back and a young person gets work experience that can shape what
+            comes next.
+          </p>
+          <a href="#" class="ab-btn-white mt-2" role="button"
+          data-bs-toggle="modal" data-bs-target="#quoteModal">Book a Pickup</a>
+        </div>
+   
+        <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
+          <div class="ab-pillars">
+   
+            <div class="ab-pillar">
+              <div class="ab-pillar-icon"><i class="bi bi-briefcase-fill"></i></div>
+              <div>
+                <h3>Real work</h3>
+                <p>Young people join our crews and earn on real jobs, from home cleanouts to commercial pickups.</p>
+              </div>
+            </div>
+   
+            <div class="ab-pillar">
+              <div class="ab-pillar-icon"><i class="bi bi-tools"></i></div>
+              <div>
+                <h3>Real skills</h3>
+                <p>Safe lifting, teamwork, punctuality and customer service, learned on the job and useful everywhere.</p>
+              </div>
+            </div>
+   
+            <div class="ab-pillar">
+              <div class="ab-pillar-icon"><i class="bi bi-people-fill"></i></div>
+              <div>
+                <h3>Real community impact</h3>
+                <p>Each booking keeps opportunity close to home in Scarborough, one pickup at a time.</p>
+              </div>
+            </div>
+   
+          </div>
+        </div>
+   
+      </div>
+    </div>
+  </section>
+   
+   
+  <!-- ============================================
+       WHY CHOOSE APEX (your existing section)
+  ============================================ -->
+  <section class="why-apex" id="why">
+      <span class="wa-blob wa-blob-1"></span>
+      <span class="wa-blob wa-blob-2"></span>
+    
+      <div class="container position-relative">
+    
+        <!-- Heading -->
+        <div class="text-center mx-auto mb-5" style="max-width:660px;" data-aos="fade-up">
+          <span class="eyebrow"><i class="bi bi-award-fill"></i> Why Apex</span>
+          <h2 class="wa-title mt-3">Junk removal you can<br><span>count on</span></h2>
+          <p class="wa-lead mt-3">
+            Honest pricing, friendly people and a job done right, so you can get your space back
+            without the stress.
+          </p>
+        </div>
+    
+        <!-- Cards -->
+        <div class="row g-4">
+    
+          <div class="col-md-6 col-lg-4" data-aos="fade-up">
+            <div class="wa-card">
+              <span class="wa-num">01</span>
+              <div class="wa-ic"><i class="bi bi-tag-fill"></i></div>
+              <h5>Clear, Upfront Pricing</h5>
+              <p>Starting at $85, with additional items from $20. You know what to expect before we lift a thing.</p>
+            </div>
+          </div>
+    
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
+            <div class="wa-card">
+              <span class="wa-num">02</span>
+              <div class="wa-ic"><i class="bi bi-clock-history"></i></div>
+              <h5>Reliable &amp; On Time</h5>
+              <p>Convenient scheduling that fits your day. We show up when we say we will, ready to work.</p>
+            </div>
+          </div>
+    
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="160">
+            <div class="wa-card">
+              <span class="wa-num">03</span>
+              <div class="wa-ic"><i class="bi bi-piggy-bank-fill"></i></div>
+              <h5>Affordable Rates</h5>
+              <p>Fair, competitive pricing for homeowners, tenants and businesses across the GTA.</p>
+            </div>
+          </div>
+    
+          <div class="col-md-6 col-lg-4" data-aos="fade-up">
+            <div class="wa-card">
+              <span class="wa-num">04</span>
+              <div class="wa-ic"><i class="bi bi-truck"></i></div>
+              <h5>We Do the Heavy Lifting</h5>
+              <p>From one old couch to a full garage cleanout, we load it, haul it and leave the space tidy.</p>
+            </div>
+          </div>
+    
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
+            <div class="wa-card">
+              <span class="wa-num">05</span>
+              <div class="wa-ic"><i class="bi bi-chat-heart-fill"></i></div>
+              <h5>Friendly, Clear Communication</h5>
+              <p>Request a free quote, ask questions, and hear back from a real person who keeps you updated.</p>
+            </div>
+          </div>
+    
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="160">
+            <div class="wa-card">
+              <span class="wa-num">06</span>
+              <div class="wa-ic"><i class="bi bi-geo-alt-fill"></i></div>
+              <h5>Local to Scarborough</h5>
+              <p>We live and work in the community we serve, so we're close by and quick to respond.</p>
+            </div>
+          </div>
+    
+        </div>
+    
+      </div>
+  </section>
+   
+   
+  <!-- ============================================
+       3. HOW IT WORKS + CTA
+  ============================================ -->
+  <section class="ab-section ab-soft" id="process">
+    <div class="container">
+   
+      <div class="text-center mx-auto" style="max-width:640px;" data-aos="fade-up">
+        <span class="eyebrow"><i class="bi bi-signpost-split-fill"></i> How it works</span>
+        <h2 class="ab-title mt-3">From quote to cleared space in four steps</h2>
+        <p class="ab-lead mt-3 mx-auto">
+          No guesswork and no surprises. Here's what to expect when you book with Apex.
+        </p>
+      </div>
+   
+      <div class="row g-4 ab-steps" data-aos="fade-up" data-aos-delay="100">
+   
+        <div class="col-lg-3">
+          <div class="ab-step">
+            <div class="ab-step-num">1</div>
+            <div>
+              <h3>Request a free quote</h3>
+              <p>Tell us what needs to go and send a photo if you can. It takes a minute.</p>
+            </div>
+          </div>
+        </div>
+   
+        <div class="col-lg-3">
+          <div class="ab-step">
+            <div class="ab-step-num">2</div>
+            <div>
+              <h3>Get your price</h3>
+              <p>We reply with a clear price. Jobs start at $85, and extra items are from $20.</p>
+            </div>
+          </div>
+        </div>
+   
+        <div class="col-lg-3">
+          <div class="ab-step">
+            <div class="ab-step-num">3</div>
+            <div>
+              <h3>Pick a time</h3>
+              <p>Choose a pickup slot that suits your day. We arrive on time and ready to work.</p>
+            </div>
+          </div>
+        </div>
+   
+        <div class="col-lg-3">
+          <div class="ab-step">
+            <div class="ab-step-num">4</div>
+            <div>
+              <h3>We haul it away</h3>
+              <p>We load everything, take it off your hands and leave the space tidy.</p>
+            </div>
+          </div>
+        </div>
+   
+      </div>
+   
+      <!-- Closing call to action -->
+      <div class="ab-cta" data-aos="fade-up">
+        <div>
+          <h3>Ready to clear the clutter?</h3>
+          <p>Get a free quote today, or call and talk to a real person about your job.</p>
+        </div>
+        <div class="ab-cta-actions">
+          <a href="#" class="ab-btn-white" role="button"
+          data-bs-toggle="modal" data-bs-target="#quoteModal">Get a Free Quote</a>
+          <a href="tel:+14375356244" class="ab-btn-ghost"><i class="bi bi-telephone-fill"></i> Call Now</a>
+        </div>
+      </div>
+   
+    </div>
+  </section>
+
+
+
+
+
+
+    {% include 'guest/footer.html' %}
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+    <!-- Bootstrap Bundle -->
+<!-- Bootstrap Bundle JS -->
+<script src="{{ url_for('static', filename='assets/bootstrap.bundle.min.js') }}"></script>
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<!-- Main JavaScript -->
+<script src="{{ url_for('static', filename='assets/script.js') }}"></script>
+
+    <script>
+
+
+            </script>
+        
+
+</body>
+</html>

@@ -1,0 +1,842 @@
+
+{% extends "admin/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block bodyclass %}ad-body{% endblock %}
+
+{% block body %}
+
+<header class="ad-top">
+    <a class="ad-brand" href="{{ url_for('admin_dashboard') }}">
+        <img
+            src="{{ url_for('static', filename='images/apex_logo_option_3.png') }}"
+            alt="Apex Service Group"
+        >
+    </a>
+
+    <div class="ad-top-actions">
+        <a
+            class="ad-icon-btn"
+            href="{{ url_for('home') }}"
+            target="_blank"
+            rel="noopener"
+            aria-label="View website"
+        >
+            <i class="bi bi-box-arrow-up-right"></i>
+        </a>
+
+        <form method="POST" action="{{ url_for('admin_logout') }}">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <button class="ad-icon-btn" type="submit" aria-label="Sign out">
+                <i class="bi bi-power"></i>
+            </button>
+        </form>
+    </div>
+</header>
+
+
+<main class="ad-main">
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="ad-flashes">
+                {% for category, message in messages %}
+                    <div class="ad-alert ad-alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+
+    <!-- OVERVIEW -->
+    <section class="ad-view is-active" id="view-overview">
+
+        <div class="ad-hero">
+            <span class="ad-hero-glow"></span>
+
+            <div class="ad-hero-text">
+                <small>{{ greeting }}</small>
+                <h1>Here's what's happening.</h1>
+
+                <p>
+                    You have
+                    <strong>{{ stats.new_quotes }}</strong>
+                    new quote request(s) and
+                    <strong>{{ stats.new_messages }}</strong>
+                    new message(s).
+                </p>
+            </div>
+
+            <div class="ad-hero-btns">
+                <button class="ad-btn ad-btn-lime" data-nav="quotes">
+                    View quotes
+                </button>
+
+                <button class="ad-btn ad-btn-glass" data-nav="messages">
+                    Messages
+                </button>
+            </div>
+        </div>
+
+
+        <div class="ad-stats">
+
+            <article class="ad-stat">
+                <span class="ad-stat-icon"><i class="bi bi-file-earmark-text"></i></span>
+                <p>Total quote requests</p>
+                <h2>{{ stats.total_quotes }}</h2>
+            </article>
+
+            <article class="ad-stat">
+                <span class="ad-stat-icon"><i class="bi bi-chat-left-text"></i></span>
+                <p>Total messages</p>
+                <h2>{{ stats.total_messages }}</h2>
+            </article>
+
+            <article class="ad-stat">
+                <span class="ad-stat-icon"><i class="bi bi-images"></i></span>
+                <p>Gallery images</p>
+                <h2>{{ stats.total_gallery }}</h2>
+            </article>
+
+            <article class="ad-stat">
+                <span class="ad-stat-icon"><i class="bi bi-eye"></i></span>
+                <p>Published images</p>
+                <h2>{{ stats.published_gallery }}</h2>
+            </article>
+
+        </div>
+
+
+        <div class="ad-two">
+
+            <div class="ad-panel">
+                <div class="ad-panel-head">
+                    <div>
+                        <span class="ad-eyebrow">CUSTOMER ACTIVITY</span>
+                        <h3>Recent quote requests</h3>
+                    </div>
+
+                    <button class="ad-text-btn" data-nav="quotes">
+                        View all
+                    </button>
+                </div>
+
+                {% for item in quotes[:5] %}
+                    <div class="ad-activity">
+                        <div class="ad-activity-icon">
+                            <i class="bi bi-person"></i>
+                        </div>
+
+                        <div class="ad-activity-content">
+                            <strong>{{ item.full_name }}</strong>
+                            <small>{{ item.service }} · {{ item.created_at.strftime('%b %d, %Y') }}</small>
+                        </div>
+
+                        <span class="ad-status ad-status-{{ item.status }}">
+                            {{ item.status|replace('_', ' ')|title }}
+                        </span>
+                    </div>
+                {% else %}
+                    <p class="ad-empty">No quote requests yet.</p>
+                {% endfor %}
+            </div>
+
+
+            <div class="ad-panel">
+                <div class="ad-panel-head">
+                    <div>
+                        <span class="ad-eyebrow">INBOX</span>
+                        <h3>Recent messages</h3>
+                    </div>
+
+                    <button class="ad-text-btn" data-nav="messages">
+                        View all
+                    </button>
+                </div>
+
+                {% for item in messages[:5] %}
+                    <div class="ad-activity">
+                        <div class="ad-activity-icon">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+
+                        <div class="ad-activity-content">
+                            <strong>{{ item.full_name }}</strong>
+                            <small>{{ item.created_at.strftime('%b %d, %Y') }}</small>
+                        </div>
+
+                        <span class="ad-status ad-status-{{ item.status }}">
+                            {{ item.status|replace('_', ' ')|title }}
+                        </span>
+                    </div>
+                {% else %}
+                    <p class="ad-empty">No messages yet.</p>
+                {% endfor %}
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+<!-- QUOTE REQUESTS -->
+<section class="ad-view" id="view-quotes">
+
+    <div class="ad-page-heading">
+        <span class="ad-eyebrow">CUSTOMER ENQUIRIES</span>
+        <h1>Quote requests</h1>
+        <p>Review and manage requests submitted through your website.</p>
+    </div>
+
+    <div class="ad-panel">
+
+        <div class="ad-panel-head">
+            <h3>All quote requests ({{ quotes|length }})</h3>
+        </div>
+
+        <div class="ad-table-wrap">
+
+            <table class="ad-table">
+
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Location</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Update status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in quotes %}
+
+                    <tr class="ad-quote-main-row">
+
+                        <td class="ad-quote-customer">
+                            <strong>{{ item.full_name }}</strong>
+                            <small>{{ item.phone }}</small>
+
+                            {% if item.email %}
+                                <small>{{ item.email }}</small>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ item.service }}</td>
+
+                        <td>{{ item.location }}</td>
+
+                        <td>
+                            {{ item.created_at.strftime('%b %d, %Y') }}
+                        </td>
+
+                        <td>
+                            <span class="ad-status ad-status-{{ item.status }}">
+                                {{ item.status|replace('_', ' ')|title }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <form
+                                method="POST"
+                                action="{{ url_for('admin_update_request_status', request_id=item.id) }}"
+                                class="ad-inline-form"
+                            >
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                <select
+                                name="status"
+                                class="ad-status-select"
+                                onchange="this.form.submit()"
+                            >
+                                {% for status in ['new', 'contacted', 'quoted', 'booked', 'completed', 'declined'] %}
+                                    <option
+                                        value="{{ status }}"
+                                        {% if item.status == status %}selected{% endif %}
+                                    >
+                                        {{ status|title }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            </form>
+                        </td>
+
+                        <td>
+                            <form
+                                method="POST"
+                                action="{{ url_for('admin_delete_request', request_id=item.id) }}"
+                                onsubmit="return confirm('Are you sure you want to permanently delete this quote request?');"
+                            >
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                >
+                        
+                                <button type="submit" class="ad-delete-btn">
+                                    <i class="bi bi-trash3"></i>
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+
+                    </tr>
+
+                    <!-- CUSTOMER DETAILS -->
+                    <tr class="ad-detail-row">
+                        <td colspan="7">
+
+                            <div class="ad-quote-details">
+
+                                <div class="ad-quote-message">
+                                    <strong>Customer message</strong>
+                                    <p>{{ item.message or 'No additional message.' }}</p>
+                                </div>
+
+                                {% if item.preferred_date %}
+                                    <div class="ad-detail-meta">
+                                        <strong>Preferred date:</strong>
+                                        {{ item.preferred_date.strftime('%b %d, %Y') }}
+                                    </div>
+                                {% endif %}
+
+                                {% if item.photos %}
+                                    <div class="ad-request-photos">
+                                        <strong>Customer photos</strong>
+
+                                        <div class="ad-request-photo-links">
+                                            {% for photo in item.photos %}
+                                                <a
+                                                    href="{{ url_for('static', filename='uploads/quotes/' ~ photo.stored_filename) }}"
+                                                    target="_blank"
+                                                    rel="noopener"
+                                                >
+                                                    <i class="bi bi-image"></i>
+                                                    View photo {{ loop.index }}
+                                                </a>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                {% endif %}
+
+                                {% if item.admin_notes %}
+                                    <div class="ad-quote-admin-notes">
+                                        <strong>Admin notes</strong>
+                                        <p>{{ item.admin_notes }}</p>
+                                    </div>
+                                {% endif %}
+
+                                <a href="tel:{{ item.phone }}" class="ad-small-link">
+                                    <i class="bi bi-telephone"></i>
+                                    Call customer
+                                </a>
+
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="ad-empty">
+                            No quote requests have been submitted yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+    <!-- CONTACT MESSAGES -->
+    <section class="ad-view" id="view-messages">
+
+        <div class="ad-page-heading">
+            <span class="ad-eyebrow">CUSTOMER COMMUNICATION</span>
+            <h1>Messages</h1>
+            <p>Manage messages submitted through your contact form.</p>
+        </div>
+
+        <div class="ad-panel">
+
+            <div class="ad-panel-head">
+                <h3>All messages ({{ messages|length }})</h3>
+            </div>
+
+            {% for item in messages %}
+
+                <article class="ad-message">
+
+                    <div class="ad-message-top">
+                        <div>
+                            <h3>{{ item.full_name }}</h3>
+                            <small>
+                                {{ item.created_at.strftime('%b %d, %Y · %I:%M %p') }}
+                            </small>
+                        </div>
+
+                        <span class="ad-status ad-status-{{ item.status }}">
+                            {{ item.status|replace('_', ' ')|title }}
+                        </span>
+                    </div>
+
+                    <p>{{ item.message or 'No message content.' }}</p>
+
+                    <div class="ad-message-actions">
+
+                        {% if item.email %}
+                            <a
+                                href="mailto:{{ item.email }}"
+                                class="ad-small-link"
+                            >
+                                <i class="bi bi-envelope"></i> Reply by email
+                            </a>
+                        {% endif %}
+
+                        <a href="tel:{{ item.phone }}" class="ad-small-link">
+                            <i class="bi bi-telephone"></i> Call
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('admin_update_request_status', request_id=item.id) }}"
+                            class="ad-inline-form"
+                        >
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                            <select name="status" onchange="this.form.submit()">
+                                {% for status in ['new', 'read', 'replied', 'archived'] %}
+                                    <option
+                                        value="{{ status }}"
+                                        {% if item.status == status %}selected{% endif %}
+                                    >
+                                        {{ status|title }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </form>
+
+                        <form
+                                method="POST"
+                                action="{{ url_for('admin_delete_request', request_id=item.id) }}"
+                                onsubmit="return confirm('Are you sure you want to permanently delete this contact message?');"
+                            >
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                >
+
+                                <button type="submit" class="ad-delete-btn">
+                                    <i class="bi bi-trash3"></i>
+                                    Delete
+                                </button>
+                            </form>
+
+                    </div>
+
+                </article>
+
+            {% else %}
+                <p class="ad-empty">No contact messages yet.</p>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- GALLERY -->
+    <section class="ad-view" id="view-gallery">
+
+        <div class="ad-page-heading">
+            <span class="ad-eyebrow">WEBSITE CONTENT</span>
+            <h1>Gallery</h1>
+            <p>Upload and manage your before-and-after project photos.</p>
+        </div>
+
+
+        <!-- ADD IMAGE FORM -->
+        <div class="ad-panel">
+
+            <div class="ad-panel-head">
+                <div>
+                    <h3>Add gallery image</h3>
+                    <p>Upload a new project photo to your website.</p>
+                </div>
+            </div>
+
+            <form
+                method="POST"
+                action="{{ url_for('admin_gallery_add') }}"
+                enctype="multipart/form-data"
+                class="ad-form"
+            >
+
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="ad-form-grid">
+
+                    <div class="ad-field">
+                        <label>Image title</label>
+                        <input type="text" name="title" placeholder="Garage cleanout" required>
+                    </div>
+
+                    <div class="ad-field">
+                        <label>Category</label>
+                        <select name="category" required>
+                            <option value="">Choose category</option>
+                            <option value="household">Household</option>
+                            <option value="furniture">Furniture</option>
+                            <option value="appliances">Appliances</option>
+                            <option value="garage">Garage</option>
+                            <option value="yard">Yard waste</option>
+                            <option value="moveout">Move-out</option>
+                            <option value="commercial">Commercial</option>
+                        </select>
+                    </div>
+
+                    <div class="ad-field">
+                        <label>Image type</label>
+                        <select name="image_type">
+                            <option value="standard">Standard image</option>
+                            <option value="before">Before</option>
+                            <option value="after">After</option>
+                        </select>
+                    </div>
+
+                    <div class="ad-field">
+                        <label>Before/after comparison key</label>
+                        <input
+                            type="text"
+                            name="comparison_key"
+                            placeholder="garage-job-01"
+                        >
+                        <small>Use the same key for the matching before and after images.</small>
+                    </div>
+
+                    <div class="ad-field ad-field-full">
+                        <label>Description</label>
+                        <textarea name="description" rows="3" placeholder="Describe this project..."></textarea>
+                    </div>
+
+                    <div class="ad-field ad-field-full">
+                        <label>Image alternative text</label>
+                        <input
+                            type="text"
+                            name="alt_text"
+                            placeholder="A clean garage after junk removal"
+                        >
+                    </div>
+
+                    <div class="ad-field">
+                        <label>Display order</label>
+                        <input type="number" name="sort_order" value="0">
+                    </div>
+
+                    <div class="ad-field">
+                        <label>Image file</label>
+                        <input
+                            type="file"
+                            name="image"
+                            accept=".jpg,.jpeg,.png,.webp"
+                            required
+                        >
+                        <small>JPG, JPEG, PNG or WEBP. Maximum 5 MB.</small>
+                    </div>
+
+                </div>
+
+                <div class="ad-checks">
+                    <label>
+                        <input type="checkbox" name="is_featured">
+                        Feature this image
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="is_published" checked>
+                        Publish on website
+                    </label>
+                </div>
+
+                <button type="submit" class="ad-btn ad-btn-green">
+                    <i class="bi bi-plus-lg"></i>
+                    Add image
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- EXISTING IMAGES -->
+        <div class="ad-panel">
+
+            <div class="ad-panel-head">
+                <div>
+                    <h3>Gallery images</h3>
+                    <p>{{ gallery_images|length }} image(s) in your gallery.</p>
+                </div>
+            </div>
+
+            <div class="ad-gallery-grid">
+
+                {% for image in gallery_images %}
+
+                    <article class="ad-gallery-card">
+
+                        <div class="ad-gallery-image">
+                            <img
+                                src="{{ url_for('static', filename='uploads/gallery/' ~ image.filename) }}"
+                                alt="{{ image.alt_text or image.title }}"
+                            >
+
+                            {% if image.is_featured %}
+                                <span class="ad-gallery-tag">Featured</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="ad-gallery-info">
+                            <h3>{{ image.title }}</h3>
+
+                            <p>
+                                {{ image.category|title }}
+                                ·
+                                {{ image.image_type|title }}
+                            </p>
+
+                            <span class="ad-status {% if image.is_published %}ad-status-published{% else %}ad-status-archived{% endif %}">
+                                {{ 'Published' if image.is_published else 'Unpublished' }}
+                            </span>
+
+                            <div class="ad-gallery-actions">
+
+                                <a
+                                    href="{{ url_for('admin_gallery_edit', image_id=image.id) }}"
+                                    class="ad-btn ad-btn-outline"
+                                >
+                                    <i class="bi bi-pencil"></i>
+                                    Edit
+                                </a>
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('admin_gallery_delete', image_id=image.id) }}"
+                                    onsubmit="return confirm('Delete this gallery image permanently?');"
+                                >
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                    <button type="submit" class="ad-delete-btn">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+
+                            </div>
+                        </div>
+
+                    </article>
+
+                {% else %}
+                    <p class="ad-empty">Your gallery is empty. Upload your first image above.</p>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ACCOUNT -->
+    <section class="ad-view" id="view-account">
+
+        <div class="ad-page-heading">
+            <span class="ad-eyebrow">SECURITY</span>
+            <h1>Account settings</h1>
+            <p>Keep your administrator account secure.</p>
+        </div>
+
+        <div class="ad-panel">
+
+            <h3>Change password</h3>
+
+            <form
+                method="POST"
+                action="{{ url_for('admin_change_password') }}"
+                class="ad-form"
+            >
+
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="ad-field">
+                    <label>Current password</label>
+                    <input
+                        type="password"
+                        name="current_password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div class="ad-field">
+                    <label>New password</label>
+                    <input
+                        type="password"
+                        name="new_password"
+                        minlength="10"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="ad-field">
+                    <label>Confirm new password</label>
+                    <input
+                        type="password"
+                        name="confirm_password"
+                        minlength="10"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="ad-btn ad-btn-green">
+                    Update password
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="ad-dock">
+
+    <button class="is-active" data-nav="overview">
+        <i class="bi bi-grid"></i>
+        <span>Overview</span>
+    </button>
+
+    <button data-nav="quotes">
+        <i class="bi bi-file-earmark-text"></i>
+        <span>Quotes</span>
+        {% if stats.new_quotes %}
+            <small>{{ stats.new_quotes }}</small>
+        {% endif %}
+    </button>
+
+    <button data-nav="messages">
+        <i class="bi bi-chat-left-text"></i>
+        <span>Messages</span>
+        {% if stats.new_messages %}
+            <small>{{ stats.new_messages }}</small>
+        {% endif %}
+    </button>
+
+    <button data-nav="gallery">
+        <i class="bi bi-images"></i>
+        <span>Gallery</span>
+    </button>
+
+    <button data-nav="account">
+        <i class="bi bi-person-gear"></i>
+        <span>Account</span>
+    </button>
+
+    <a href="{{ url_for('home') }}" target="_blank" rel="noopener">
+        <i class="bi bi-globe"></i>
+        <span>Website</span>
+    </a>
+
+</nav>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const navButtons = document.querySelectorAll("[data-nav]");
+    const views = document.querySelectorAll(".ad-view");
+
+    function showView(name) {
+
+        // Hide every dashboard section.
+        views.forEach(function (view) {
+            view.classList.remove("is-active");
+        });
+
+        // Remove the active style from every navigation button.
+        navButtons.forEach(function (button) {
+            button.classList.remove("is-active");
+        });
+
+        // Show the selected section.
+        const selectedView = document.getElementById("view-" + name);
+
+        if (selectedView) {
+            selectedView.classList.add("is-active");
+        }
+
+        // Highlight the selected navigation button.
+        navButtons.forEach(function (button) {
+            if (button.dataset.nav === name) {
+                button.classList.add("is-active");
+            }
+        });
+
+        // Keep the selected section in the URL hash.
+        history.replaceState(null, "", "#" + name);
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            showView(button.dataset.nav);
+        });
+    });
+
+    // Open the correct section if the page is refreshed.
+    const initialSection = window.location.hash.replace("#", "");
+
+    const validSections = [
+        "overview",
+        "quotes",
+        "messages",
+        "gallery",
+        "account"
+    ];
+
+    if (validSections.includes(initialSection)) {
+        showView(initialSection);
+    } else {
+        showView("overview");
+    }
+
+});
+</script>
+
+{% endblock %}

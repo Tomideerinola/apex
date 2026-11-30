@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Make the page responsive on phones and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery| Professional Junk Removal in Scarborough & GTA</title>
+
+    <meta name="description" content="Apex Service Group provides reliable and affordable junk removal, furniture removal, appliance removal and property cleanout services in Scarborough and across the Greater Toronto Area. Get a free quote today!">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    
+    <!-- Bootstrap CSS -->
+    <link href="{{ url_for('static', filename='assets/bootstrap.min.css') }}" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Main Stylesheet -->
+    <link href="{{ url_for('static', filename='assets/style.css') }}" rel="stylesheet">
+    
+    <!-- Website Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="{{url_for('static', filename='images/favicon.ico')}}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{url_for('static', filename='images/favicon.ico')}}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{url_for('static', filename='images/favicon.ico')}}">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favy.png') }}">
+    
+</head>
+
+<body>
+
+    <!-- Reuse your existing website header -->
+    {% include 'guest/nav.html' %}
+
+    {# ====== EDIT YOUR PHOTOS HERE ======
+        file = name inside static/images/gallery/   cat = one of the keys below   title = caption #}
+     {% set cats = {
+       'household':'Household', 'furniture':'Furniture', 'appliances':'Appliances',
+       'garage':'Garage & Basement', 'yard':'Yard Waste', 'moveout':'Move-Out', 'commercial':'Commercial'
+     } %}
+  
+     <main>
+     
+     <!-- ============================================
+          SECTION 1: FEATURED WORK SLIDER
+     ============================================ -->
+     <section class="gp-feature" id="featured">
+       <span class="gp-grid-bg"></span>
+       <span class="gp-aurora gp-aurora-1"></span>
+       <span class="gp-aurora gp-aurora-2"></span>
+     
+       <div class="container position-relative">
+     
+         <div class="gp-head" data-aos="fade-up">
+           <span class="gp-eyebrow"><i class="bi bi-images"></i> Our Gallery</span>
+           <h1 class="gp-title">Work we're <span>proud of</span></h1>
+           <p class="gp-lead">From single bulky items to full property cleanouts, here's a look at jobs we've handled across Scarborough and the GTA.</p>
+         </div>
+     
+         <!-- Slider -->
+         <div class="gp-slider" id="gpSlider" data-aos="fade-up" data-aos-delay="100">
+           <div class="gp-viewport" id="gpViewport">
+
+            <div class="gp-track" id="gpTrack">
+
+                {% for w in works[:8] %}
+            
+                <figure class="gp-slide"
+                        data-src="{{ url_for('static', filename='uploads/gallery/' ~ w.filename) }}"
+                        data-title="{{ w.title }}"
+                        data-cat="{{ cats.get(w.category, w.category|title) }}">
+            
+                    <div class="gp-ph">
+                        <i class="bi bi-image"></i>
+                    </div>
+            
+                    <img
+                        src="{{ url_for('static', filename='uploads/gallery/' ~ w.filename) }}"
+                        alt="{{ w.alt_text or w.title }}"
+                        loading="{{ 'eager' if loop.first else 'lazy' }}"
+                        draggable="false"
+                        onerror="this.style.display='none'"
+                    >
+            
+                    <figcaption class="gp-cap">
+                        <div>
+                            <span class="gp-tag">
+                                {{ cats.get(w.category, w.category|title) }}
+                            </span>
+            
+                            <h3>{{ w.title }}</h3>
+                        </div>
+            
+                        <span class="gp-zoom">
+                            <i class="bi bi-arrows-fullscreen"></i>
+                        </span>
+                    </figcaption>
+            
+                </figure>
+            
+                {% endfor %}
+            
+            </div>
+            
+           </div>
+     
+           <!-- Controls -->
+           <div class="gp-controls">
+             <button class="gp-arrow" id="gpPrev" aria-label="Previous photo"><i class="bi bi-arrow-left"></i></button>
+             <div class="gp-count"><b id="gpNow">01</b><span>/</span><em id="gpTotal">{{ '%02d'|format(works[:8]|length) }}</em></div>
+             <button class="gp-arrow" id="gpNext" aria-label="Next photo"><i class="bi bi-arrow-right"></i></button>
+           </div>
+     
+           <!-- Thumbnails -->
+           <div class="gp-thumbs" id="gpThumbs">
+
+            {% for w in works[:8] %}
+        
+            <button class="gp-thumb" aria-label="Show {{ w.title }}">
+        
+                <img
+                    src="{{ url_for('static', filename='uploads/gallery/' ~ w.filename) }}"
+                    alt="{{ w.alt_text or w.title }}"
+                    loading="lazy"
+                    onerror="this.style.display='none'"
+                >
+        
+            </button>
+        
+            {% endfor %}
+        
+        </div>
+
+
+         </div>
+     
+       </div>
+     </section>
+     
+     <!-- ============================================
+          SECTION 2: FULL GALLERY GRID
+     ============================================ -->
+     <section class="gp-all" id="all-work">
+       <span class="gp-blob gp-blob-1"></span>
+       <span class="gp-blob gp-blob-2"></span>
+     
+       <div class="container position-relative">
+     
+         <div class="text-center mx-auto mb-4" style="max-width:660px;" data-aos="fade-up">
+           <span class="eyebrow"><i class="bi bi-grid-3x3-gap-fill"></i> Every Job</span>
+           <h2 class="gp-h2 mt-3">Browse the full <span>gallery</span></h2>
+           <p class="gp-sub mt-3">Tap any photo to view it full size.</p>
+         </div>
+     
+         <!-- Filters -->
+         <div class="gp-filters" data-aos="fade-up" data-aos-delay="80">
+           <button class="gp-filter active" data-filter="all">All</button>
+           {% for key, label in cats.items() %}
+           <button class="gp-filter" data-filter="{{ key }}">{{ label }}</button>
+           {% endfor %}
+         </div>
+     
+         <!-- Grid -->
+
+<div class="gp-grid" id="gpGrid">
+
+    {% for w in works %}
+
+    {% set pat = loop.index0 % 7 %}
+
+    <figure
+        class="gp-item {{ 'is-tall' if pat in (0,4) else '' }} {{ 'is-wide' if pat == 2 else '' }}"
+        data-cat-key="{{ w.category }}"
+        data-src="{{ url_for('static', filename='uploads/gallery/' ~ w.filename) }}"
+        data-title="{{ w.title }}"
+        data-cat="{{ cats.get(w.category, w.category|title) }}"
+    >
+
+        <div class="gp-ph">
+            <i class="bi bi-image"></i>
+        </div>
+
+        <img
+            src="{{ url_for('static', filename='uploads/gallery/' ~ w.filename) }}"
+            alt="{{ w.alt_text or w.title }}"
+            loading="lazy"
+            onerror="this.style.display='none'"
+        >
+
+        <figcaption class="gp-over">
+
+            <span class="gp-tag">
+                {{ cats.get(w.category, w.category|title) }}
+            </span>
+
+            <h3>{{ w.title }}</h3>
+
+            <span class="gp-plus">
+                <i class="bi bi-plus-lg"></i>
+            </span>
+
+        </figcaption>
+
+    </figure>
+
+    {% endfor %}
+
+</div>
+
+     
+         <!-- CTA -->
+         <div class="gp-cta" data-aos="fade-up">
+           <div>
+             <h3>Want results like these?</h3>
+             <p>Get a free, no-obligation quote and let our team take care of the heavy lifting.</p>
+           </div>
+           <div class="gp-cta-btns">
+             <a href="/#contact" class="gp-btn-light" role="button"
+             data-bs-toggle="modal" data-bs-target="#quoteModal">Get a Free Quote <i class="bi bi-arrow-right"></i></a>
+             <a href="tel:+14375356244" class="gp-btn-ghost"><i class="bi bi-telephone-fill"></i> Call Now</a>
+           </div>
+         </div>
+     
+       </div>
+     </section>
+     
+     </main>
+     
+     <!-- Lightbox (one for the whole page) -->
+     <div class="gp-lb" id="gpLb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+       <button class="gp-lb-close" id="gpLbClose" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+       <button class="gp-lb-nav gp-lb-prev" id="gpLbPrev" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
+       <figure class="gp-lb-fig">
+         <img id="gpLbImg" src="" alt="">
+         <figcaption><span id="gpLbCat"></span><strong id="gpLbTitle"></strong><em id="gpLbPos"></em></figcaption>
+       </figure>
+       <button class="gp-lb-nav gp-lb-next" id="gpLbNext" aria-label="Next"><i class="bi bi-chevron-right"></i></button>
+     </div>
+
+
+
+
+
+
+
+    {% include 'guest/footer.html' %}
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+    <!-- Bootstrap Bundle -->
+<!-- Bootstrap Bundle JS -->
+<script src="{{ url_for('static', filename='assets/bootstrap.bundle.min.js') }}"></script>
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<!-- Main JavaScript -->
+<script src="{{ url_for('static', filename='assets/script.js') }}"></script>
+
+    <script>
+
+
+            </script>
+        
+
+</body>
+</html>

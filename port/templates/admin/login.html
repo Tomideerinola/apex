@@ -1,0 +1,67 @@
+{% extends "admin/base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block bodyclass %}lg-body{% endblock %}
+
+{% block body %}
+<main class="lg-wrap">
+  <span class="lg-grid"></span>
+  <span class="lg-aurora lg-a1"></span>
+  <span class="lg-aurora lg-a2"></span>
+
+  <div class="lg-card">
+    <img class="lg-logo" src="{{ url_for('static', filename='images/apex_logo_option_3.png') }}" alt="Apex Service Group">
+
+    <span class="lg-badge"><i class="bi bi-shield-lock-fill"></i> Admin area</span>
+    <h1>Welcome back</h1>
+    <p class="lg-sub">Sign in to manage quote requests and messages.</p>
+
+    {% if error %}
+    <div class="lg-error" role="alert"><i class="bi bi-exclamation-triangle-fill"></i> {{ error }}</div>
+    {% endif %}
+
+    <form method="POST" id="lgForm" action="{{ url_for('admin_login') }}" novalidate>
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <label class="lg-label" for="lgEmail">Email</label>
+      <div class="lg-field">
+        <i class="bi bi-envelope-fill"></i>
+        <input id="lgEmail" name="email" type="email" placeholder="you@example.com"
+               autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+      </div>
+
+      <label class="lg-label" for="lgPw">Password</label>
+      <div class="lg-field">
+        <i class="bi bi-lock-fill"></i>
+        <input id="lgPw" name="password" type="password" placeholder="Your password"
+               autocomplete="current-password" required>
+        <button type="button" class="lg-eye" id="lgEye" aria-label="Show password"><i class="bi bi-eye-fill"></i></button>
+      </div>
+
+      <button type="submit" class="lg-btn" id="lgBtn">
+        <span>Sign in <i class="bi bi-arrow-right"></i></span>
+        <em class="lg-spin"></em>
+      </button>
+    </form>
+
+    <a class="lg-back" href="/"><i class="bi bi-arrow-left"></i> Back to website</a>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const pw = document.getElementById('lgPw'), eye = document.getElementById('lgEye');
+  eye.addEventListener('click', () => {
+    const show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    eye.innerHTML = '<i class="bi bi-eye' + (show ? '-slash' : '') + '-fill"></i>';
+    eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+  document.getElementById('lgForm').addEventListener('submit', e => {
+    const f = e.target;
+    if (!f.email.value.trim() || !f.password.value) { e.preventDefault(); return; }
+    document.getElementById('lgBtn').classList.add('is-loading');
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Make the page responsive on phones and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Terms | Professional Junk Removal in Scarborough & GTA</title>
+
+    <meta name="description" content="Apex Service Group provides reliable and affordable junk removal, furniture removal, appliance removal and property cleanout services in Scarborough and across the Greater Toronto Area. Get a free quote today!">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    
+    <!-- Bootstrap CSS -->
+    <link href="{{ url_for('static', filename='assets/bootstrap.min.css') }}" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Main Stylesheet -->
+    <link href="{{ url_for('static', filename='assets/style.css') }}" rel="stylesheet">
+    
+    <!-- Website Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="{{url_for('static', filename='images/favicon.ico')}}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{url_for('static', filename='images/favicon.ico')}}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{url_for('static', filename='images/favicon.ico')}}">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favy.png') }}">
+
+</head>
+
+<body>
+
+    <!-- Reuse your existing website header -->
+    {% include 'guest/nav.html' %}
+
+
+
+<!-- ============================================
+     TERMS OF SERVICE
+============================================ -->
+<header class="lp-hero">
+    <span class="lp-grid"></span>
+    <span class="lp-aurora lp-a1"></span>
+    <span class="lp-aurora lp-a2"></span>
+    <div class="container position-relative">
+      <div class="lp-hero-inner" data-aos="fade-up">
+        <span class="lp-eyebrow"><i class="bi bi-file-earmark-text-fill"></i> Legal</span>
+        <h1>Terms of <span>Service</span></h1>
+        <p>The ground rules for using our website and booking our junk removal services, written in plain language.</p>
+        <span class="lp-updated"><i class="bi bi-calendar-check-fill"></i> Last updated: November 17, 2026</span>
+      </div>
+    </div>
+  </header>
+  
+  <main class="lp-main">
+    <div class="container">
+  
+      <!-- At a glance -->
+      <div class="lp-glance" data-aos="fade-up">
+        <div class="lp-g"><span><i class="bi bi-tag-fill"></i></span><div><strong>Free quotes</strong><small>No obligation to book.</small></div></div>
+        <div class="lp-g"><span><i class="bi bi-currency-dollar"></i></span><div><strong>Prices from $85</strong><small>Additional items from $20.</small></div></div>
+        <div class="lp-g"><span><i class="bi bi-patch-check-fill"></i></span><div><strong>Price agreed first</strong><small>Confirmed before we start.</small></div></div>
+        <div class="lp-g"><span><i class="bi bi-geo-alt-fill"></i></span><div><strong>Ontario law</strong><small>Based in Scarborough, Toronto.</small></div></div>
+      </div>
+  
+      <div class="lp-layout">
+  
+        <aside class="lp-toc-wrap">
+          <nav class="lp-toc" aria-label="Terms of service sections">
+            <h6>On this page</h6>
+            <a href="#s1"><b>01</b> Agreeing to these terms</a>
+            <a href="#s2"><b>02</b> Our services</a>
+            <a href="#s3"><b>03</b> Quotes &amp; pricing</a>
+            <a href="#s4"><b>04</b> Booking &amp; scheduling</a>
+            <a href="#s5"><b>05</b> Your responsibilities</a>
+            <a href="#s6"><b>06</b> Items we can't take</a>
+            <a href="#s7"><b>07</b> Payment</a>
+            <a href="#s8"><b>08</b> Care &amp; liability</a>
+            <a href="#s9"><b>09</b> Using our website</a>
+            <a href="#s10"><b>10</b> Photos &amp; content</a>
+            <a href="#s11"><b>11</b> Third parties</a>
+            <a href="#s12"><b>12</b> Governing law</a>
+            <a href="#s13"><b>13</b> Changes</a>
+            <a href="#s14"><b>14</b> Contact us</a>
+          </nav>
+        </aside>
+  
+        <div class="lp-content">
+  
+          <section class="lp-sec" id="s1">
+            <div class="lp-sec-head"><span class="lp-num">01</span><h2>Agreeing to these terms</h2></div>
+            <p>These terms apply when you use <strong>apexservicegroup.ca</strong> or book a service with Apex Service Group ("Apex", "we", "us"). By using our website, requesting a quote or booking a service, you agree to them. If you don't agree, please don't use the website or our services.</p>
+            <p>Please also read our <a href="{{ url_for('privacy') }}">Privacy Policy</a>, which explains how we handle your personal information.</p>
+          </section>
+  
+          <section class="lp-sec" id="s2">
+            <div class="lp-sec-head"><span class="lp-num">02</span><h2>Our services</h2></div>
+            <p>We provide junk removal and property cleanout services in Scarborough, Toronto and the Greater Toronto Area, including:</p>
+            <ul class="lp-list">
+              <li>Household junk, furniture and mattress removal</li>
+              <li>Appliance removal, including washers, dryers and grills</li>
+              <li>TV, bag and box removal</li>
+              <li>Garage and basement cleanouts</li>
+              <li>Yard waste and move-out cleanouts</li>
+              <li>Commercial junk removal</li>
+            </ul>
+            <p>We may add, change or stop offering services as our business grows. Service availability depends on your location and our schedule.</p>
+          </section>
+  
+          <section class="lp-sec" id="s3">
+            <div class="lp-sec-head"><span class="lp-num">03</span><h2>Quotes &amp; pricing</h2></div>
+            <ul class="lp-list">
+              <li>Quotes are <strong>free and carry no obligation</strong>.</li>
+              <li>Prices shown on our website, such as "starting at $85" and "additional items from $20", are <strong>starting prices only</strong>. Your actual price depends on what's being removed, how much there is and how easy it is to reach.</li>
+              <li>We base your quote on the information and photos you give us. If the job turns out to be different (more items, difficult access, stairs), we'll tell you and agree an updated price <strong>before</strong> we continue.</li>
+              <li>Your quote is an estimate until we confirm it with you. Taxes are confirmed in your quote.</li>
+            </ul>
+          </section>
+  
+          <section class="lp-sec" id="s4">
+            <div class="lp-sec-head"><span class="lp-num">04</span><h2>Booking &amp; scheduling</h2></div>
+            <p>A request submitted through our website is not a confirmed booking. A booking is confirmed when we agree the price and a date and time with you by phone, text or email.</p>
+            <p>If you need to reschedule or cancel, please tell us as early as you can so we can offer the time to someone else. We'll always do our best to arrive in the window we agree, but traffic, weather or earlier jobs can occasionally cause delays. We'll keep you updated if that happens.</p>
+          </section>
+  
+          <section class="lp-sec" id="s5">
+            <div class="lp-sec-head"><span class="lp-num">05</span><h2>Your responsibilities</h2></div>
+            <p>When you book with us, you confirm that:</p>
+            <ul class="lp-list">
+              <li>The information you give us is accurate and complete</li>
+              <li>You own the items or have the authority to have them removed</li>
+              <li>You've removed anything you want to keep, including valuables, documents and personal belongings</li>
+              <li>We can safely access the items, and you'll tell us about stairs, parking, narrow doorways or other access issues</li>
+              <li>You'll point out exactly which items are to be removed</li>
+            </ul>
+            <div class="lp-note"><i class="bi bi-exclamation-triangle-fill"></i><p>Once items have been taken away, we generally can't return them. Please check carefully before we load.</p></div>
+          </section>
+  
+          <section class="lp-sec" id="s6">
+            <div class="lp-sec-head"><span class="lp-num">06</span><h2>Items we can't take</h2></div>
+            <p>For safety and legal reasons, we may refuse items that are hazardous, unsafe or restricted. This can include:</p>
+            <ul class="lp-list">
+              <li>Chemicals, paint, fuel, propane tanks and other flammable or toxic materials</li>
+              <li>Items contaminated by mould, pests or bodily waste</li>
+              <li>Anything we can't lift or move safely</li>
+              <li>Items that can't legally be disposed of through standard junk removal</li>
+            </ul>
+            <p>If you're unsure about an item, ask us when you request your quote and we'll let you know.</p>
+          </section>
+  
+          <section class="lp-sec" id="s7">
+            <div class="lp-sec-head"><span class="lp-num">07</span><h2>Payment</h2></div>
+            <p>The total price and how to pay will be confirmed with your quote. Payment is due as agreed with you, normally once the job is complete. No payment is taken through our website.</p>
+          </section>
+  
+          <section class="lp-sec" id="s8">
+            <div class="lp-sec-head"><span class="lp-num">08</span><h2>Care &amp; liability</h2></div>
+            <p>We take reasonable care to protect your property while we work. If something is damaged because of our work, please tell us as soon as possible, ideally the same day, with photos, so we can look into it and put it right where we're responsible.</p>
+            <p>To the extent the law allows, we aren't liable for indirect or consequential losses, or for loss of items you didn't tell us about or didn't remove before the job. Our total responsibility for any one job is limited to the amount you paid us for it.</p>
+            <div class="lp-note"><i class="bi bi-info-circle-fill"></i><p>Nothing in these terms limits any rights you have under Ontario or Canadian consumer protection law, or excludes liability that can't legally be excluded.</p></div>
+          </section>
+  
+          <section class="lp-sec" id="s9">
+            <div class="lp-sec-head"><span class="lp-num">09</span><h2>Using our website</h2></div>
+            <p>You agree to use the website lawfully and honestly. You must not:</p>
+            <ul class="lp-list">
+              <li>Submit false, misleading or abusive information</li>
+              <li>Use automated tools to send bulk or spam submissions</li>
+              <li>Try to access areas of the site you aren't authorised to use, including the admin area</li>
+              <li>Interfere with the website's security or operation</li>
+            </ul>
+            <p>We may block access or remove submissions that break these rules. We aim to keep the website available and accurate, but we provide it "as is" and can't guarantee it will always be uninterrupted or error-free.</p>
+          </section>
+  
+          <section class="lp-sec" id="s10">
+            <div class="lp-sec-head"><span class="lp-num">10</span><h2>Photos &amp; content</h2></div>
+            <p><strong>Photos you send us:</strong> you keep ownership of them. By uploading them, you allow us to view and use them to prepare your quote and carry out your job. We won't publish them without your permission.</p>
+            <p><strong>Our content:</strong> the website's text, design, logo, photographs and other materials belong to Apex Service Group or are used with permission. You may view and share the pages for personal use, but please don't copy or reuse our content for commercial purposes without asking us first.</p>
+          </section>
+  
+          <section class="lp-sec" id="s11">
+            <div class="lp-sec-head"><span class="lp-num">11</span><h2>Third parties</h2></div>
+            <p>Our website includes services from other companies, such as an embedded Google Map. We don't control these services and aren't responsible for their content or policies. Any links to other websites are provided for convenience only.</p>
+          </section>
+  
+          <section class="lp-sec" id="s12">
+            <div class="lp-sec-head"><span class="lp-num">12</span><h2>Governing law</h2></div>
+            <p>These terms are governed by the laws of the Province of Ontario and the federal laws of Canada that apply there. Any dispute that can't be resolved between us will be handled by the courts of Ontario. We'd always prefer to sort out any problem with you directly first, so please contact us.</p>
+          </section>
+  
+          <section class="lp-sec" id="s13">
+            <div class="lp-sec-head"><span class="lp-num">13</span><h2>Changes to these terms</h2></div>
+            <p>We may update these terms from time to time. The "Last updated" date at the top shows the latest version. Changes apply from the date they're posted and don't affect a job we've already agreed with you.</p>
+          </section>
+  
+          <section class="lp-sec" id="s14">
+            <div class="lp-sec-head"><span class="lp-num">14</span><h2>Contact us</h2></div>
+            <p>Questions about these terms? Get in touch:</p>
+            <div class="lp-contact">
+              <a href="mailto:apexservicegroup.ca@gmail.com"><i class="bi bi-envelope-fill"></i><span><small>Email</small>apexservicegroup.ca@gmail.com</span></a>
+              <a href="tel:+14375356244"><i class="bi bi-telephone-fill"></i><span><small>Phone</small>+1 (437) 535-6244</span></a>
+              <div><i class="bi bi-geo-alt-fill"></i><span><small>Location</small>Scarborough, Toronto, Ontario</span></div>
+            </div>
+          </section>
+  
+          <div class="lp-more">
+            <span>Also see our</span>
+            <a href="{{ url_for('privacy') }}">Privacy Policy <i class="bi bi-arrow-right"></i></a>
+          </div>
+  
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+
+
+
+    {% include 'guest/footer.html' %}
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+    <!-- Bootstrap Bundle -->
+<!-- Bootstrap Bundle JS -->
+<script src="{{ url_for('static', filename='assets/bootstrap.bundle.min.js') }}"></script>
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<!-- Main JavaScript -->
+<script src="{{ url_for('static', filename='assets/script.js') }}"></script>
+
+    <script>
+
+
+            </script>
+        
+
+</body>
+</html>

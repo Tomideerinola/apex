@@ -1,0 +1,173 @@
+
+{% extends "admin/base.html" %}
+
+{% block title %}Edit Gallery Image{% endblock %}
+{% block bodyclass %}ad-body{% endblock %}
+
+{% block body %}
+
+<header class="ad-top">
+    <a class="ad-brand" href="{{ url_for('admin_dashboard') }}">
+        <img
+            src="{{ url_for('static', filename='images/apex_logo_option_3.png') }}"
+            alt="Apex Service Group"
+        >
+    </a>
+
+    <a href="{{ url_for('admin_dashboard') }}#gallery" class="ad-btn ad-btn-outline" style="color: white;">
+        <i class="bi bi-arrow-left"></i>
+        Back to gallery
+    </a>
+</header>
+
+<main class="ad-main">
+
+    <div class="ad-page-heading">
+        <span class="ad-eyebrow">GALLERY MANAGEMENT</span>
+        <h1>Edit image</h1>
+        <p>Update the image information and publishing settings.</p>
+    </div>
+
+    <div class="ad-panel">
+
+        <div class="ad-edit-preview">
+            <img
+                src="{{ url_for('static', filename='uploads/gallery/' ~ image.filename) }}"
+                alt="{{ image.alt_text or image.title }}"
+            >
+        </div>
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="ad-form"
+        >
+
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="ad-form-grid">
+
+                <div class="ad-field">
+                    <label>Image title</label>
+                    <input
+                        type="text"
+                        name="title"
+                        value="{{ image.title }}"
+                        required
+                    >
+                </div>
+
+                <div class="ad-field">
+                    <label>Category</label>
+                    <select name="category" required>
+                        {% for category in [
+                            'household',
+                            'furniture',
+                            'appliances',
+                            'garage',
+                            'yard',
+                            'moveout',
+                            'commercial'
+                        ] %}
+                            <option
+                                value="{{ category }}"
+                                {% if image.category == category %}selected{% endif %}
+                            >
+                                {{ category|title }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="ad-field">
+                    <label>Image type</label>
+                    <select name="image_type">
+                        {% for image_type in ['standard', 'before', 'after'] %}
+                            <option
+                                value="{{ image_type }}"
+                                {% if image.image_type == image_type %}selected{% endif %}
+                            >
+                                {{ image_type|title }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="ad-field">
+                    <label>Before/after comparison key</label>
+                    <input
+                        type="text"
+                        name="comparison_key"
+                        value="{{ image.comparison_key or '' }}"
+                    >
+                </div>
+
+                <div class="ad-field ad-field-full">
+                    <label>Description</label>
+                    <textarea name="description" rows="4">{{ image.description or '' }}</textarea>
+                </div>
+
+                <div class="ad-field ad-field-full">
+                    <label>Alternative text</label>
+                    <input
+                        type="text"
+                        name="alt_text"
+                        value="{{ image.alt_text or '' }}"
+                    >
+                </div>
+
+                <div class="ad-field">
+                    <label>Display order</label>
+                    <input
+                        type="number"
+                        name="sort_order"
+                        value="{{ image.sort_order }}"
+                    >
+                </div>
+
+                <div class="ad-field">
+                    <label>Replace image (optional)</label>
+                    <input
+                        type="file"
+                        name="image"
+                        accept=".jpg,.jpeg,.png,.webp"
+                    >
+                </div>
+
+            </div>
+
+            <div class="ad-checks">
+
+                <label>
+                    <input
+                        type="checkbox"
+                        name="is_featured"
+                        {% if image.is_featured %}checked{% endif %}
+                    >
+                    Feature this image
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        name="is_published"
+                        {% if image.is_published %}checked{% endif %}
+                    >
+                    Publish on website
+                </label>
+
+            </div>
+
+            <button type="submit" class="ad-btn ad-btn-green">
+                <i class="bi bi-check-lg"></i>
+                Save changes
+            </button>
+
+        </form>
+
+    </div>
+
+</main>
+
+{% endblock %}

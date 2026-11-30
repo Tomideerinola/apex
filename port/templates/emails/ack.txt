@@ -1,0 +1,17 @@
+{{ heading }}
+
+Hi {{ name }},
+
+Thank you for getting in touch. We've received your request and we'll get back to you {{ promise }}.
+
+YOUR REQUEST (Ref #{{ ref }})
+{% for label, value in rows %}- {{ label }}: {{ value }}
+{% endfor %}
+WHAT HAPPENS NEXT
+{% for s in steps %}{{ loop.index }}. {{ s }}
+{% endfor %}
+Need us sooner? Call {{ phone }} or just reply to this email.
+
+{{ business_name }}
+Scarborough, Toronto, Ontario
+{{ site_url }}

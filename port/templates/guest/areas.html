@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Make the page responsive on phones and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Service Areas | Professional Junk Removal in Scarborough & GTA</title>
+
+    <meta name="description" content="Apex Service Group provides reliable and affordable junk removal, furniture removal, appliance removal and property cleanout services in Scarborough and across the Greater Toronto Area. Get a free quote today!">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    
+    <!-- Bootstrap CSS -->
+    <link href="{{ url_for('static', filename='assets/bootstrap.min.css') }}" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Main Stylesheet -->
+    <link href="{{ url_for('static', filename='assets/style.css') }}" rel="stylesheet">
+    
+    <!-- Website Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="{{url_for('static', filename='images/favicon.ico')}}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{url_for('static', filename='images/favicon.ico')}}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{url_for('static', filename='images/favicon.ico')}}">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favy.png') }}">
+
+</head>
+
+<body>
+
+    <!-- Reuse your existing website header -->
+    {% include 'guest/nav.html' %}
+
+
+
+
+<!-- ============================================
+     1. AREA CHECKER + MAP
+============================================ -->
+<section class="sa-section sa-soft sa-intro" id="area-check">
+    <div class="container">
+      <div class="row align-items-center g-5">
+  
+        <!-- Text + checker -->
+        <div class="col-lg-6" data-aos="fade-up">
+          <span class="eyebrow"><i class="bi bi-geo-alt-fill"></i> Service areas</span>
+          <h1 class="sa-title mt-3">Junk removal across Scarborough and the GTA</h1>
+          <p class="sa-lead mt-4">
+            We're based in Scarborough, so we're close by and quick to respond. We also travel
+            across Toronto and the Greater Toronto Area. Check your neighbourhood or postal code
+            to see if we cover you.
+          </p>
+  
+          <!-- Checker -->
+          <form class="sa-checker" id="saChecker" novalidate>
+            <label for="saInput" class="visually-hidden">Neighbourhood, city or postal code</label>
+            <div class="sa-checker-field">
+              <i class="bi bi-search"></i>
+              <input type="text" id="saInput" list="saSuggestions" autocomplete="off"
+                     placeholder="Enter your neighbourhood, city or postal code">
+              <datalist id="saSuggestions"></datalist>
+              <button type="submit" class="sa-btn">Check</button>
+            </div>
+  
+            <!-- Result (updated by JS) -->
+            <div class="sa-result" id="saResult" data-state="idle" role="status" aria-live="polite" hidden>
+              <div class="sa-result-icon"><i class="bi bi-check-lg"></i></div>
+              <div class="sa-result-body">
+                <strong id="saResultTitle"></strong>
+                <span id="saResultText"></span>
+              </div>
+              <a href="{{ url_for('contact') }}" class="sa-btn sa-btn-sm" id="saResultBtn">Get a Free Quote</a>
+            </div>
+          </form>
+  
+          <div class="sa-facts">
+            <span><i class="bi bi-geo-alt-fill"></i> Based in Scarborough</span>
+            <span><i class="bi bi-truck"></i> Serving the GTA</span>
+            <span><i class="bi bi-tag-fill"></i> Free quotes</span>
+          </div>
+        </div>
+  
+        <!-- Map -->
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="sa-map">
+            <iframe
+              title="Map of Scarborough, Toronto, where Apex Service Group is based"
+              src="https://www.google.com/maps?q=Scarborough,+Toronto,+ON&amp;z=11&amp;output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <div class="sa-map-tag">
+              <div class="sa-map-tag-icon"><i class="bi bi-pin-map-fill"></i></div>
+              <div>
+                <strong>Apex Service Group</strong>
+                <span>Scarborough, Toronto, ON</span>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+      </div>
+    </div>
+  </section>
+  
+  
+  <!-- ============================================
+       2. WHERE WE WORK (tabbed area lists)
+  ============================================ -->
+  <section class="sa-section sa-white" id="areas">
+    <div class="container">
+  
+      <div class="text-center mx-auto" style="max-width:640px;" data-aos="fade-up">
+        <span class="eyebrow"><i class="bi bi-map-fill"></i> Where we work</span>
+        <h2 class="sa-title mt-3">Find your neighbourhood</h2>
+        <p class="sa-lead mt-3 mx-auto">
+          Pick a region to see the areas we serve. The closer you are to Scarborough, the faster
+          we can usually get to you.
+        </p>
+      </div>
+  
+      <!-- Tabs -->
+      <ul class="nav sa-tabs mt-5" id="saTabs" role="tablist" data-aos="fade-up">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="tab-scarborough" data-bs-toggle="pill"
+                  data-bs-target="#pane-scarborough" type="button" role="tab"
+                  aria-controls="pane-scarborough" aria-selected="true">
+            <i class="bi bi-house-heart-fill"></i> Scarborough
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-toronto" data-bs-toggle="pill"
+                  data-bs-target="#pane-toronto" type="button" role="tab"
+                  aria-controls="pane-toronto" aria-selected="false">
+            <i class="bi bi-buildings-fill"></i> Rest of Toronto
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-gta" data-bs-toggle="pill"
+                  data-bs-target="#pane-gta" type="button" role="tab"
+                  aria-controls="pane-gta" aria-selected="false">
+            <i class="bi bi-signpost-2-fill"></i> Greater Toronto Area
+          </button>
+        </li>
+      </ul>
+  
+      <div class="tab-content sa-panes" data-aos="fade-up" data-aos-delay="80">
+  
+        <!-- Scarborough -->
+        <div class="tab-pane fade show active" id="pane-scarborough" role="tabpanel"
+             aria-labelledby="tab-scarborough" tabindex="0">
+          <div class="sa-pane-head">
+            <h3>Scarborough, our home base</h3>
+            <p>Our crew lives and works here, so this is where you'll get the quickest response.</p>
+          </div>
+          <ul class="sa-chips">
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Agincourt</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Malvern</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Rouge</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>West Hill</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Guildwood</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Cliffside</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Birch Cliff</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Wexford</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Dorset Park</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Bendale</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Morningside</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Highland Creek</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>L'Amoreaux</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Scarborough Village</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Clairlea</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Eglinton East</li>
+          </ul>
+        </div>
+  
+        <!-- Rest of Toronto -->
+        <div class="tab-pane fade" id="pane-toronto" role="tabpanel"
+             aria-labelledby="tab-toronto" tabindex="0">
+          <div class="sa-pane-head">
+            <h3>Across the City of Toronto</h3>
+            <p>From East York to Etobicoke, we haul junk from homes, condos and businesses.</p>
+          </div>
+          <ul class="sa-chips">
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Downtown Toronto</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>East York</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>North York</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Etobicoke</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>The Beaches</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Leslieville</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Danforth</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Don Mills</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>York</li>
+          </ul>
+        </div>
+  
+        <!-- Greater Toronto Area -->
+        <div class="tab-pane fade" id="pane-gta" role="tabpanel"
+             aria-labelledby="tab-gta" tabindex="0">
+          <div class="sa-pane-head">
+            <h3>Greater Toronto Area</h3>
+            <p>Just outside the city? We travel to these communities too.</p>
+          </div>
+          <ul class="sa-chips">
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Markham</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Pickering</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Ajax</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Whitby</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Oshawa</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Richmond Hill</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Vaughan</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Mississauga</li>
+            <li class="sa-chip"><i class="bi bi-geo-alt-fill"></i>Brampton</li>
+          </ul>
+        </div>
+  
+      </div>
+  
+      <p class="sa-note" data-aos="fade-up">
+        <i class="bi bi-info-circle-fill"></i>
+        Farther out jobs may include a small travel fee. We'll confirm it in your free quote.
+      </p>
+  
+    </div>
+  </section>
+  
+  
+  <!-- ============================================
+       3. NOT ON THE LIST + CTA
+  ============================================ -->
+  <section class="sa-section sa-soft" id="area-help">
+    <div class="container">
+      <div class="sa-help" data-aos="fade-up">
+  
+        <div class="row g-5 align-items-center">
+  
+          <div class="col-lg-7">
+            <span class="eyebrow sa-eyebrow-light"><i class="bi bi-chat-heart-fill"></i> Don't see your area?</span>
+            <h2 class="sa-title sa-title-light mt-3">Ask us anyway. We may still be able to help.</h2>
+            <p class="sa-lead sa-lead-light mt-3">
+              Our list keeps growing. Send us your address for a free quote, or call and talk to a
+              real person about your job.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#" class="sa-btn sa-btn-white" role="button"
+              data-bs-toggle="modal" data-bs-target="#quoteModal">Get a Free Quote</a>
+              <a href="tel:+14375356244" class="sa-btn sa-btn-ghost"><i class="bi bi-telephone-fill"></i> Call Now</a>
+            </div>
+          </div>
+  
+          <div class="col-lg-5">
+            <ul class="sa-contact">
+              <li>
+                <div class="sa-contact-icon"><i class="bi bi-telephone-fill"></i></div>
+                <div>
+                  <span>Call us</span>
+                  <a href="tel:+14375356244">+1 (437) 535-6244</a>
+                </div>
+              </li>
+              <li>
+                <div class="sa-contact-icon"><i class="bi bi-envelope-fill"></i></div>
+                <div>
+                  <span>Email us</span>
+                  <a href="mailto:apexservicegroup.ca@gmail.com">apexservicegroup.ca@gmail.com</a>
+                </div>
+              </li>
+              <li>
+                <div class="sa-contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                <div>
+                  <span>Based in</span>
+                  <strong>Scarborough, Toronto, ON</strong>
+                </div>
+              </li>
+            </ul>
+          </div>
+  
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+    {% include 'guest/footer.html' %}
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+    <!-- Bootstrap Bundle -->
+<!-- Bootstrap Bundle JS -->
+<script src="{{ url_for('static', filename='assets/bootstrap.bundle.min.js') }}"></script>
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<!-- Main JavaScript -->
+<script src="{{ url_for('static', filename='assets/script.js') }}"></script>
+
+    <script>
+
+
+            </script>
+        
+
+</body>
+</html>

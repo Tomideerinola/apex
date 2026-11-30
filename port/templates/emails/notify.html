@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+        <!-- Preserve the original email colours in Gmail dark mode -->
+        <meta name="color-scheme" content="light only">
+  <title>{{ title }}</title>
+  <style>
+    /* Normal/light mode */
+.apex-business-name {
+    color: #84F91E !important;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.apex-email-title {
+    color: #FFFFFF !important;
+    font-size: 26px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+    .apex-business-name {
+        color: #C8F5B0 !important;
+    }
+
+    .apex-email-title {
+        color: #FFFFFF !important;
+    }
+}
+</style>
+</head>
+<body style="margin:0;padding:0;background:#eef6f1;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">{{ preheader }}</div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef6f1;padding:24px 12px;">
+    <tr><td align="center">
+
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0"
+             style="max-width:600px;width:100%;background:#ffffff;border-radius:20px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#1c2b23;">
+
+
+             <tr>
+                <td class="apex-header"
+                    bgcolor="#07351A"
+                    style="background-color:#07351A;
+                           background-image:linear-gradient(#07351A,#07351A);
+                           padding:28px 32px;
+                           border-bottom:4px solid #84F91E;">
+            
+                    <!-- Your embedded logo -->
+
+                    <img src="cid:apexlogo"
+                    alt="{{ business_name }}"
+                    width="150"
+                    style="display:block;
+                           width:150px;
+                           max-width:100%;
+                           height:auto;
+                           border:0;
+                           margin:0 0 20px;">
+            
+            <div class="apex-business-name">
+                {{ business_name }}
+            </div>
+            
+            <div class="apex-email-title">
+                {{ title }}
+            </div>
+            
+                </td>
+            </tr>
+
+        <!-- header -->
+        <tr><td bgcolor="#000000" style="background-color:#000000;padding:26px 32px;border-bottom:4px solid #84F91E;">
+
+            <span style="display:inline-block;background:#84F91E;color:#0B1220;font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:50px;">{{ badge }}</span>
+            <div style="color:#ffffff;font-size:24px;font-weight:bold;margin-top:14px;line-height:1.3;">{{ title }}</div>
+            <div style="color:#9aa6a0;font-size:13px;margin-top:6px;">Ref #{{ ref }} &middot; {{ received }}</div>
+          </td></tr>
+
+        <!-- quick actions -->
+        <tr><td style="padding:24px 32px 6px;">
+          <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+            {% if phone_tel %}
+            <td style="padding:0 8px 8px 0;">
+              <a href="tel:{{ phone_tel }}" style="display:inline-block;background:#84F91E;color:#0B1220;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 20px;border-radius:10px;">&#9742; Call {{ first_name }}</a>
+            </td>
+            {% endif %}
+            {% if reply_email %}
+            <td style="padding:0 8px 8px 0;">
+              <a href="mailto:{{ reply_email }}" style="display:inline-block;background:#11813A;color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 20px;border-radius:10px;">&#9993; Reply</a>
+            </td>
+            {% endif %}
+          </tr></table>
+        </td></tr>
+
+        <!-- details -->
+        <tr><td style="padding:10px 32px 6px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+                 style="background:#f1f9f4;border:1px solid #d3ebdb;border-radius:14px;">
+            <tr><td style="padding:16px 20px 6px;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#0b5a28;">Details</td></tr>
+            {% for label, value in rows %}
+            <tr><td style="padding:9px 20px;font-size:14px;line-height:1.5;border-top:1px dashed #cfe4d6;">
+              <span style="color:#6b7a72;font-size:12px;">{{ label }}</span><br>
+              <strong style="color:#1c2b23;">{{ value }}</strong>
+            </td></tr>
+            {% endfor %}
+            <tr><td style="height:8px;font-size:0;">&nbsp;</td></tr>
+          </table>
+        </td></tr>
+
+        <!-- message -->
+        {% if message_html %}
+        <tr><td style="padding:16px 32px 6px;">
+          <div style="font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#0b5a28;margin-bottom:8px;">{{ message_label }}</div>
+          <div style="background:#ffffff;border:1px solid #d3ebdb;border-left:4px solid #84F91E;border-radius:10px;padding:14px 18px;font-size:14px;line-height:1.65;color:#1c2b23;">{{ message_html }}</div>
+        </td></tr>
+        {% endif %}
+
+        {% if photo_count %}
+        <tr><td style="padding:12px 32px 0;font-size:13px;color:#0b5a28;">&#128247; {{ photo_count }} photo{{ 's' if photo_count != 1 }} attached. View them in the dashboard.</td></tr>
+        {% endif %}
+
+        <!-- dashboard button -->
+        <tr><td align="center" style="padding:26px 32px 10px;">
+          <a href="{{ link }}" style="display:inline-block;background:#000000;color:#84F91E;text-decoration:none;font-weight:bold;font-size:15px;padding:14px 30px;border-radius:10px;border:2px solid #84F91E;">Open in dashboard &rarr;</a>
+        </td></tr>
+        <tr><td align="center" style="padding:4px 32px 26px;font-size:12px;color:#6b7a72;">
+          {% if reply_email %}Hitting Reply goes straight to the customer.{% else %}No email was given, so contact them by phone.{% endif %}
+        </td></tr>
+
+        <!-- footer -->
+        <tr><td style="background:#f6fbf8;padding:16px 32px;border-top:1px solid #e2efe7;font-size:12px;line-height:1.6;color:#6b7a72;text-align:center;">
+          Automatic alert from the {{ business_name }} website
+        </td></tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
